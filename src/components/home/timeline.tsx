@@ -1,4 +1,4 @@
-import { Container, SectionTitle } from "@/src/components/common";
+import { Button, Container, SectionTitle } from "@/src/components/common";
 import type { TimelineData } from "@/src/types/timeline.type";
 import "@/src/css/home/timeline.css";
 
@@ -52,6 +52,12 @@ export function Timeline({ data }: TimelineProps) {
             </li>
           ))}
         </ol>
+
+        <div className="ml-timeline__footer">
+          <Button variant="secondary" size="md" tone="on-light" href="/hanh-trinh">
+            Xem chi tiết Hành trình Miss Legacy
+          </Button>
+        </div>
       </Container>
     </section>
   );

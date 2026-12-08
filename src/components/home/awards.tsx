@@ -47,6 +47,11 @@ export function Awards({ data }: AwardsProps) {
           <div className="ml-awards__grand-content">
             <span className="ml-awards__rank-tag">Danh hiệu cao quý nhất</span>
             <h3 className="ml-awards__grand-title">{grandAward.title}</h3>
+            {grandAward.englishSubtitle ? (
+              <p className="ml-awards__value-label">
+                ({grandAward.englishSubtitle})
+              </p>
+            ) : null}
 
             <div className="ml-awards__values">
               <div className="ml-awards__value-row">
@@ -77,6 +82,11 @@ export function Awards({ data }: AwardsProps) {
           {runnerUpAwards.map((award) => (
             <article key={award.id} className="ml-awards__runner-card">
               <h3 className="ml-awards__runner-title">{award.title}</h3>
+              {award.englishSubtitle ? (
+                <p className="ml-awards__value-label">
+                  ({award.englishSubtitle})
+                </p>
+              ) : null}
 
               <div className="ml-awards__values">
                 <div className="ml-awards__value-row">

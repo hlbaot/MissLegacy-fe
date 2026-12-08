@@ -1,3 +1,4 @@
+import { contactSeed } from "@/src/data/seeds/contact.seed";
 import type { LayoutSeedData } from "@/src/types/layout.type";
 
 export const layoutSeed: LayoutSeedData = {
@@ -166,12 +167,12 @@ export const layoutSeed: LayoutSeedData = {
     ],
     contactTitle: "Liên hệ",
     contact: {
-      organization: "QTM",
-      address: "Số 01 Lê Đức Thọ, Phường Từ Liêm, thành phố Hà Nội",
-      hotlineDisplay: "096.757.3573",
-      hotlineHref: "tel:0967573573",
-      email: "info@qtmmedia.vn",
-      emailHref: "mailto:info@qtmmedia.vn",
+      organization: contactSeed.organization,
+      address: contactSeed.address,
+      hotlineDisplay: contactSeed.hotlineDisplay,
+      hotlineHref: contactSeed.hotlineHref,
+      email: contactSeed.email,
+      emailHref: contactSeed.emailHref,
     },
     copyrightText: "© Miss Legacy – Đại sứ Tinh hoa Sắc Việt.",
   },

@@ -28,6 +28,26 @@
   gap: var(--space-6);
 }
 
+.ml-featured-contestants__empty {
+  max-width: 64ch;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6);
+  background-color: var(--color-white);
+  border: 1px dashed var(--color-border-gold);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.ml-featured-contestants__empty-text {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-olive);
+}
+
 @media (min-width: 640px) {
   .ml-featured-contestants__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

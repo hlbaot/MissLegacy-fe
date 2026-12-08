@@ -1,10 +1,5 @@
 .ml-page-hero {
-  background: linear-gradient(
-    135deg,
-    var(--color-forest) 0%,
-    #0f3e30 56%,
-    var(--color-tropical) 100%
-  );
+  background: var(--gradient-forest-hero);
   color: var(--color-white);
   padding-block: var(--space-12);
   border-bottom: 1px solid var(--color-border-gold);
@@ -20,11 +15,24 @@
 }
 
 .ml-page-hero__title {
+  font-family: var(--font-display);
   font-size: var(--text-h1);
   font-weight: var(--font-weight-bold);
+  font-style: italic;
   line-height: var(--leading-display);
+  padding-block: 0.06em;
   color: var(--color-gold-light);
   margin-bottom: var(--space-4);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ml-page-hero__title {
+    background-image: var(--gradient-gold-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .ml-page-hero__description {

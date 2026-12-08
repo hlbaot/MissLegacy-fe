@@ -1,43 +1,16 @@
 import type { FeaturedContestantsData } from "@/src/types/contestant.type";
 
+/**
+ * Official contestants list is empty until BTC announces the confirmed roster.
+ * No fake names, AI images, fake SBD, or vote counts are generated.
+ */
 export const contestantsSeed: FeaturedContestantsData = {
   eyebrow: "Gương mặt dự thi",
-  heading: "Thí sinh Tiêu biểu",
+  heading: "Thí sinh Miss Legacy",
   description:
-    "Hồ sơ thí sinh chính thức sẽ được Ban Tổ Chức cập nhật sau khi hoàn tất các vòng sơ khảo.",
+    "Danh sách và hồ sơ thí sinh chính thức chưa được Ban Tổ Chức công bố.",
   isPreviewMode: false,
   previewNotice:
-    "Chế độ xem trước (Preview): Dữ liệu SBD 001–003 dưới đây là thẻ minh họa cấu trúc hiển thị, chưa phải danh sách thí sinh chính thức.",
-  contestants: [
-    {
-      id: "preview-001",
-      sbd: "SBD 001",
-      fullName: "Thí sinh minh họa 01",
-      bio: "Thông tin giới thiệu thí sinh sẽ được cập nhật khi Ban Tổ Chức công bố danh sách chính thức.",
-      imageUrl: null,
-      profileHref: null,
-      isPreviewPlaceholder: true,
-      provenance: "placeholder",
-    },
-    {
-      id: "preview-002",
-      sbd: "SBD 002",
-      fullName: "Thí sinh minh họa 02",
-      bio: "Thông tin giới thiệu thí sinh sẽ được cập nhật khi Ban Tổ Chức công bố danh sách chính thức.",
-      imageUrl: null,
-      profileHref: null,
-      isPreviewPlaceholder: true,
-      provenance: "placeholder",
-    },
-    {
-      id: "preview-003",
-      sbd: "SBD 003",
-      fullName: "Thí sinh minh họa 03",
-      bio: "Thông tin giới thiệu thí sinh sẽ được cập nhật khi Ban Tổ Chức công bố danh sách chính thức.",
-      imageUrl: null,
-      profileHref: null,
-      isPreviewPlaceholder: true,
-      provenance: "placeholder",
-    },
-  ],
+    "Danh sách thí sinh chính thức sẽ được cập nhật khi Ban Tổ Chức công bố kết quả tuyển sinh.",
+  contestants: [],
 };

@@ -1,4 +1,4 @@
-import { Container, SectionTitle } from "@/src/components/common";
+import { Button, Container, SectionTitle } from "@/src/components/common";
 import { ContestantCard } from "@/src/components/common/contestantCard";
 import type { FeaturedContestantsData } from "@/src/types/contestant.type";
 import type { VotingStatus } from "@/src/types/voting.type";
@@ -11,20 +11,16 @@ interface FeaturedContestantsProps {
 }
 
 /**
- * Three-column contestant showcase; returns null if no contestants and preview mode is disabled.
+ * Homepage contestant showcase preserving wireframe position with an honest empty state until BTC announces contestants.
  */
 export function FeaturedContestants({
   data,
   votingStatus,
   votingUiReady,
 }: FeaturedContestantsProps) {
-  const visibleContestants = data.isPreviewMode
-    ? data.contestants
-    : data.contestants.filter((item) => !item.isPreviewPlaceholder);
-
-  if (visibleContestants.length === 0) {
-    return null;
-  }
+  const confirmedContestants = data.contestants.filter(
+    (item) => !item.isPreviewPlaceholder
+  );
 
   return (
     <section
@@ -45,22 +41,27 @@ export function FeaturedContestants({
           />
         </div>
 
-        {data.isPreviewMode ? (
-          <p className="ml-featured-contestants__preview-banner" role="note">
-            {data.previewNotice}
-          </p>
-        ) : null}
-
-        <div className="ml-featured-contestants__grid">
-          {visibleContestants.map((contestant) => (
-            <ContestantCard
-              key={contestant.id}
-              contestant={contestant}
-              votingStatus={votingStatus}
-              votingUiReady={votingUiReady}
-            />
-          ))}
-        </div>
+        {confirmedContestants.length > 0 ? (
+          <div className="ml-featured-contestants__grid">
+            {confirmedContestants.map((contestant) => (
+              <ContestantCard
+                key={contestant.id}
+                contestant={contestant}
+                votingStatus={votingStatus}
+                votingUiReady={votingUiReady}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="ml-featured-contestants__empty" role="status">
+            <p className="ml-featured-contestants__empty-text">
+              {data.previewNotice}
+            </p>
+            <Button variant="secondary" size="sm" tone="on-light" href="/thi-sinh">
+              Xem trang Thí sinh
+            </Button>
+          </div>
+        )}
       </Container>
     </section>
   );

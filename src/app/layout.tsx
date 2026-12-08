@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import { Source_Serif_4 } from "next/font/google";
+import { Playfair_Display, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
+  subsets: ["vietnamese", "latin"],
+  weight: "variable",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair-display",
   subsets: ["vietnamese", "latin"],
   weight: "variable",
   style: ["normal", "italic"],
@@ -27,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="vi"
-      className={`${sourceSerif.variable} h-full antialiased`}
+      className={`${sourceSerif.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

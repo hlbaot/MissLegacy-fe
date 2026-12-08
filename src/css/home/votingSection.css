@@ -11,11 +11,7 @@
   grid-template-columns: 1fr;
   gap: var(--space-8);
   padding: var(--space-6);
-  background: linear-gradient(
-    135deg,
-    var(--color-surface-dark) 0%,
-    #144838 100%
-  );
+  background: var(--gradient-forest-card);
   border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-md);
 }

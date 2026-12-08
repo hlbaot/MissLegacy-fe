@@ -15,11 +15,7 @@
   grid-template-columns: 1fr;
   gap: var(--space-6);
   padding: var(--space-6);
-  background: linear-gradient(
-    135deg,
-    var(--color-surface-dark) 0%,
-    #124535 100%
-  );
+  background: var(--gradient-forest-card);
   border: 1.5px solid var(--color-gold);
   border-radius: var(--radius-md);
   margin-bottom: var(--space-6);
@@ -45,10 +41,23 @@
 }
 
 .ml-awards__grand-title {
+  font-family: var(--font-display);
   font-size: var(--text-h1);
   font-weight: var(--font-weight-bold);
+  font-style: italic;
   line-height: var(--leading-heading);
+  padding-block: 0.06em;
   color: var(--color-gold-light);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ml-awards__grand-title {
+    background-image: var(--gradient-gold-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .ml-awards__values {

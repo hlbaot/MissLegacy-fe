@@ -1,0 +1,92 @@
+import type { PeopleGroupSeed } from "@/src/types/person.type";
+
+/**
+ * Source: Proposal PDF Page 19 (Ban Giám khảo).
+ */
+export const judgesSeed: PeopleGroupSeed = {
+  group: "judges",
+  heading: "Ban Giám khảo",
+  sourcePage: 19,
+  publicationStatus: "proposal_pending_confirmation",
+  members: [
+    {
+      id: "judge-01",
+      name: "NSND. Lê Khanh",
+      role: "Ban Giám khảo",
+      title: "Diễn viên điện ảnh, Nghệ sĩ kịch nói Việt Nam",
+      image: null,
+      imageAlt: "NSND. Lê Khanh – Ban Giám khảo",
+      sourcePage: 19,
+      displayOrder: 1,
+      publicationStatus: "proposal_pending_confirmation",
+    },
+    {
+      id: "judge-02",
+      name: "Tạp chí điện tử An ninh Mạng Việt Nam",
+      role: "Ban Giám khảo",
+      title: "Cơ quan ngôn luận chính thức của Hiệp hội An ninh mạng quốc gia",
+      image: null,
+      imageAlt: "Tạp chí điện tử An ninh Mạng Việt Nam – Ban Giám khảo",
+      sourcePage: 19,
+      displayOrder: 2,
+      publicationStatus: "proposal_pending_confirmation",
+    },
+    {
+      id: "judge-03",
+      name: "Báo Phụ nữ Việt Nam",
+      role: "Ban Giám khảo",
+      title: "Cơ quan Trung ương của Hội Liên hiệp Phụ nữ Việt Nam",
+      image: null,
+      imageAlt: "Báo Phụ nữ Việt Nam – Ban Giám khảo",
+      sourcePage: 19,
+      displayOrder: 3,
+      publicationStatus: "proposal_pending_confirmation",
+    },
+    {
+      id: "judge-04",
+      name: "Đại diện Công ty QTM",
+      role: "Ban Giám khảo",
+      title: "Đại diện Công ty QTM",
+      image: null,
+      imageAlt: "Đại diện Công ty QTM – Ban Giám khảo",
+      sourcePage: 19,
+      displayOrder: 4,
+      publicationStatus: "proposal_pending_confirmation",
+    },
+    {
+      id: "judge-05",
+      name: "Hoa hậu H'Hen Niê",
+      role: "Ban Giám khảo",
+      title: "Hoa hậu Hoàn vũ Việt Nam 2017, Top 5 Hoa hậu Hoàn vũ 2018",
+      image: null,
+      imageAlt: "Hoa hậu H'Hen Niê – Ban Giám khảo",
+      sourcePage: 19,
+      displayOrder: 5,
+      publicationStatus: "proposal_pending_confirmation",
+    },
+    {
+      id: "judge-06",
+      name: "TS. Thẩm Hoàng Điệp",
+      role: "Ban Giám khảo",
+      title:
+        "Tiến sĩ Nhân trắc học, Nguyên giảng viên gắn bó gần 40 năm với Đại học Y Hà Nội",
+      image: null,
+      imageAlt: "TS. Thẩm Hoàng Điệp – Ban Giám khảo",
+      sourcePage: 19,
+      displayOrder: 6,
+      publicationStatus: "proposal_pending_confirmation",
+    },
+    {
+      id: "judge-07",
+      name: "PGS.TS Trần Thành Nam",
+      role: "Ban Giám khảo",
+      title:
+        "Chuyên gia tâm lý học lâm sàng Hiệp hội Tâm lý Giáo dục Việt Nam, Hiệu trưởng Trường Đại học Giáo dục, Đại học Quốc gia Hà Nội",
+      image: null,
+      imageAlt: "PGS.TS Trần Thành Nam – Ban Giám khảo",
+      sourcePage: 19,
+      displayOrder: 7,
+      publicationStatus: "proposal_pending_confirmation",
+    },
+  ],
+};

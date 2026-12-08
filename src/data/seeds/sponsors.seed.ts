@@ -1,25 +1,30 @@
+import { assetsManifest } from "@/src/data/assets.manifest";
 import type { SponsorsSectionData } from "@/src/types/sponsor.type";
 
+/**
+ * Verified organizer (Page 6, 34, 35) and Media Patrons (Page 32) from Proposal PDF.
+ */
 export const sponsorsSeed: SponsorsSectionData = {
-  eyebrow: "Đồng hành & Bảo trợ",
+  eyebrow: "Đơn vị thực hiện & Nhà tài trợ",
   heading: "Đối tác & Nhà tài trợ",
   description:
-    "Phân nhóm đơn vị tổ chức, đối tác đồng hành và các hạng mục tài trợ theo quyền lợi thực tế được Ban Tổ Chức xác nhận.",
+    "Phân nhóm riêng biệt Đơn vị thực hiện và các hạng mục Nhà tài trợ theo thông tin được xác nhận.",
   pendingNotice:
-    "Danh sách Nhà tài trợ và Đối tác theo từng hạng mục sẽ được cập nhật chính thức sau khi hoàn tất ký kết hợp tác.",
+    "Danh sách Nhà tài trợ theo từng hạng mục chưa được công bố chính thức.",
   groups: [
     {
       id: "group-organizer",
-      groupTitle: "Đơn vị thực hiện & Truyền thông",
-      groupDescription: "Đơn vị phụ trách tổ chức và điều phối truyền thông chương trình.",
+      groupTitle: "Đơn vị thực hiện",
+      groupDescription:
+        "Đơn vị tổ chức và điều phối chương trình Đại sứ Tinh hoa Sắc Việt – Miss Legacy.",
       displayTier: "primary",
       items: [
         {
           id: "sp-qtm",
-          name: "QTM",
-          logoUrl: null,
-          logoAlt: "Logo đơn vị QTM",
-          role: "Đơn vị tổ chức & truyền thông",
+          name: "Công ty Cổ phần Công nghệ Truyền thông QTM",
+          logoUrl: assetsManifest.partners.qtm.src,
+          logoAlt: assetsManifest.partners.qtm.alt,
+          role: "Đơn vị thực hiện",
           tier: null,
           order: 1,
           placement: "all",
@@ -31,8 +36,9 @@ export const sponsorsSeed: SponsorsSectionData = {
     },
     {
       id: "group-sponsors",
-      groupTitle: "Nhà tài trợ & Đối tác đồng hành",
-      groupDescription: "Các vị trí tài trợ được phân cấp riêng theo thỏa thuận quyền lợi chính thức.",
+      groupTitle: "Nhà tài trợ",
+      groupDescription:
+        "Các hạng mục tài trợ được phân nhóm theo quyền lợi thực tế sau khi Ban Tổ Chức xác nhận.",
       displayTier: "secondary",
       items: [],
     },

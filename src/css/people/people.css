@@ -1,0 +1,147 @@
+.ml-people-section {
+  background-color: var(--color-forest);
+  color: var(--color-white);
+  padding-block: var(--section-space-mobile);
+  border-top: 1px solid var(--color-border-gold);
+}
+
+.ml-people-section--olive {
+  background-color: var(--color-olive);
+}
+
+.ml-people-section__header {
+  margin-bottom: var(--space-8);
+}
+
+.ml-people-section__status-note {
+  max-width: 72ch;
+  margin: 0 auto var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  background-color: rgba(11, 45, 35, 0.55);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-caption);
+  color: var(--color-gold-light);
+  text-align: center;
+}
+
+.ml-people-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.ml-people-grid--lead {
+  margin-bottom: var(--space-6);
+}
+
+/* Director Editorial Split */
+.ml-director-section {
+  background-color: var(--color-olive);
+  color: var(--color-white);
+  padding-block: var(--section-space-mobile);
+  border-top: 1px solid var(--color-border-gold);
+}
+
+.ml-director-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.ml-director-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.ml-director-subheading {
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gold-light);
+  margin-bottom: var(--space-2);
+}
+
+.ml-director-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ml-director-list li {
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-gold);
+  font-size: var(--text-body);
+  line-height: var(--leading-ui);
+  color: var(--color-text-on-dark-muted);
+}
+
+.ml-director-projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.ml-director-projects__label {
+  font-size: var(--text-nav);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+
+.ml-director-portrait {
+  max-width: 380px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 540px) {
+  .ml-people-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .ml-people-grid--lead {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ml-people-grid--standard,
+  .ml-people-grid--five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ml-director-projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ml-people-section,
+  .ml-director-section {
+    padding-block: var(--section-space-desktop);
+  }
+
+  .ml-people-grid--standard {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ml-director-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: var(--space-12);
+  }
+
+  .ml-director-portrait {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ml-people-grid--five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

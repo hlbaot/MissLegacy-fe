@@ -5,3 +5,4 @@ export { ImagePlaceholder } from "./imagePlaceholder";
 export { ContestantCard } from "./contestantCard";
 export { NewsCard } from "./newsCard";
 export { PageHero } from "./pageHero";
+export { PersonCard } from "./personCard";

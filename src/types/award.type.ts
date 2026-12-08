@@ -4,10 +4,12 @@ export interface AwardTier {
   id: string;
   rank: "grand" | "first-runner-up" | "runner-up";
   title: string;
+  englishSubtitle?: string;
   crownValue: string;
   cashValue: string;
   benefits: string[];
   imageLabel?: string;
+  sourcePage?: number;
   provenance: ContentProvenance;
 }
 

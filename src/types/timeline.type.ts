@@ -3,9 +3,11 @@ import type { ContentProvenance } from "@/src/types/layout.type";
 export interface TimelineMilestone {
   id: string;
   dateLabel: string;
+  normalizedDate?: string;
   title: string;
   phase: "preparation" | "audition" | "broadcast" | "finale";
   isTentative: boolean;
+  sourcePage?: number;
   provenance: ContentProvenance;
 }
 

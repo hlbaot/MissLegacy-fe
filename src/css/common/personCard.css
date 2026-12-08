@@ -1,0 +1,72 @@
+.ml-person-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface-dark);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  height: 100%;
+}
+
+.ml-person-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-surface-forest-deep);
+  overflow: hidden;
+}
+
+.ml-person-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ml-person-card__caption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: linear-gradient(
+    145deg,
+    #d4af37 0%,
+    #f2df9f 48%,
+    #c49a2a 100%
+  );
+  color: var(--color-forest);
+  text-align: center;
+}
+
+.ml-person-card__role {
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+  line-height: var(--leading-ui);
+}
+
+.ml-person-card__name {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-subheading);
+  color: var(--color-forest);
+}
+
+.ml-person-card__title {
+  font-size: var(--text-caption);
+  line-height: var(--leading-ui);
+  color: var(--color-olive);
+}
+
+.ml-person-card__desc {
+  font-size: 0.78rem;
+  line-height: var(--leading-ui);
+  color: var(--color-forest);
+  margin-top: var(--space-1);
+}

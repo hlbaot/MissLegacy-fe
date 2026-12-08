@@ -1,45 +1,55 @@
+import { assetsManifest } from "@/src/data/assets.manifest";
 import type { AwardsData } from "@/src/types/award.type";
 
+/**
+ * Verbatim official titles and awards directly from Proposal PDF Pages 11-12.
+ */
 export const awardsSeed: AwardsData = {
   eyebrow: "Cơ cấu giải thưởng",
   heading: "Danh hiệu & Phần thưởng Chính thức",
   description:
-    "Hệ thống danh hiệu tôn vinh vẻ đẹp trí tuệ, bản lĩnh văn hóa và giá trị đại diện của các thí sinh xuất sắc.",
+    "Hệ thống Danh hiệu & Phần thưởng Chính thức cùng 08 Danh hiệu Đại sứ Chuyên đề theo tài liệu Proposal (Trang 11–12).",
   grandAward: {
     id: "award-grand",
     rank: "grand",
-    title: "Đại sứ Tinh hoa Sắc Việt",
-    crownValue: "300.000.000 đồng",
-    cashValue: "300.000.000 đồng",
+    title: "ĐẠI SỨ TINH HOA SẮC VIỆT",
+    englishSubtitle: "LEGACY GRAND AMBASSADOR",
+    crownValue: "300.000.000đ",
+    cashValue: "300.000.000đ",
     benefits: [
       "Giấy chứng nhận",
-      "Đại diện Việt Nam tham gia hoạt động giao lưu quốc tế",
-      "Đại sứ thương hiệu Quốc gia",
+      "Đại diện Việt Nam tham gia các hoạt động giao lưu quốc tế",
+      "Trở thành Đại sứ thương hiệu Quốc gia",
     ],
-    imageLabel: "Vương miện Đại sứ Tinh hoa Sắc Việt (Placeholder)",
+    imageLabel: assetsManifest.awards.crownPrimary.alt,
+    sourcePage: 11,
     provenance: "verified",
   },
   runnerUpAwards: [
     {
       id: "award-runner-1",
       rank: "first-runner-up",
-      title: "Á quân 1",
-      crownValue: "200.000.000 đồng",
-      cashValue: "200.000.000 đồng",
-      benefits: ["Giấy chứng nhận", "Đại sứ thương hiệu"],
+      title: "Á QUÂN 1 ĐẠI SỨ TINH HOA SẮC VIỆT",
+      englishSubtitle: "1 RUNNER UP",
+      crownValue: "200.000.000đ",
+      cashValue: "200.000.000đ",
+      benefits: ["Giấy chứng nhận", "Trở thành Đại sứ thương hiệu"],
+      sourcePage: 11,
       provenance: "verified",
     },
     {
       id: "award-runner-234",
       rank: "runner-up",
-      title: "Á quân 2, 3 và 4",
-      crownValue: "100.000.000 đồng",
-      cashValue: "100.000.000 đồng",
-      benefits: ["Giấy chứng nhận", "Đại sứ thương hiệu"],
+      title: "Á QUÂN 2-3-4 ĐẠI SỨ TINH HOA SẮC VIỆT",
+      englishSubtitle: "2-3-4 RUNNER UP",
+      crownValue: "100.000.000đ",
+      cashValue: "100.000.000đ",
+      benefits: ["Giấy chứng nhận", "Trở thành Đại sứ thương hiệu"],
+      sourcePage: 11,
       provenance: "verified",
     },
   ],
-  specialTitlesHeading: "Tám danh hiệu chuyên đề",
+  specialTitlesHeading: "Hệ thống Danh hiệu Đại sứ Chuyên đề",
   specialTitles: [
     {
       id: "sp-01",
@@ -90,5 +100,5 @@ export const awardsSeed: AwardsData = {
       provenance: "verified",
     },
   ],
-  awardVisualLabel: "Hình ảnh Vương miện & Bộ giải thưởng Miss Legacy (Placeholder)",
+  awardVisualLabel: assetsManifest.awards.specialTitlesVisual.alt,
 };

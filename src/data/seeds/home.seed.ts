@@ -1,69 +1,65 @@
+import { assetsManifest } from "@/src/data/assets.manifest";
 import type { HomeSeedData } from "@/src/types/home.type";
 
+/**
+ * Verbatim homepage seed data grounded directly in Proposal PDF Pages 1-6, 9-10.
+ */
 export const homeSeed: HomeSeedData = {
   hero: {
-    eyebrow: "MISS LEGACY",
-    title: "Đại sứ Tinh hoa Sắc Việt",
-    sloganVi: "Tinh Hoa Sắc Việt – Tỏa Sáng Toàn Cầu",
+    eyebrow: "Miss Legacy",
+    title: "Đại Sứ Tinh Hoa Sắc Việt",
+    sloganVi: "“Tinh Hoa Sắc Việt - Tỏa Sáng Toàn Cầu”",
     sloganEn: "From Vietnamese Legacy to Global Identity",
     description:
-      "Hành trình tìm kiếm và đào tạo những đại sứ mang bản sắc văn hóa Việt Nam vươn tầm quốc tế.",
-    keyVisualLabel: "Key Visual Miss Legacy – Đại sứ Tinh hoa Sắc Việt (Placeholder)",
+      "Miss Legacy không dừng lại ở việc tìm kiếm một danh hiệu nhan sắc đơn thuần. Chúng tôi tìm kiếm một người phụ nữ có đủ trí tuệ, bản lĩnh và trái tim để trở thành Đại sứ Tinh hoa Sắc Việt – người mang bản sắc văn hóa Việt Nam đến với thế giới bằng ngôn ngữ của thời đại.",
+    keyVisualLabel: assetsManifest.editorial.heroKeyVisual.alt,
     ctas: [
       {
-        id: "hero-explore",
-        label: "Khám phá hành trình",
-        href: "#gioi-thieu",
+        id: "hero-register",
+        label: "Đăng ký ngay",
+        href: "/dang-ky-du-thi",
         variant: "primary",
         enabled: true,
         isAvailable: true,
-      },
-      {
-        id: "hero-register",
-        label: "Đăng ký dự thi",
-        href: null,
-        variant: "secondary",
-        enabled: true,
-        isAvailable: false,
-        statusNote: "Chưa mở đăng ký chính thức",
+        statusNote: "Xem trước biểu mẫu đăng ký (chưa mở tuyển sinh chính thức)",
       },
       {
         id: "hero-vote",
         label: "Bình chọn",
-        href: null,
-        variant: "tertiary",
+        href: "/binh-chon",
+        variant: "secondary",
         enabled: true,
-        isAvailable: false,
-        statusNote: "Chưa mở cổng bình chọn",
+        isAvailable: true,
+        statusNote: "Cổng bình chọn hiện chưa mở chính thức",
       },
     ],
     provenance: "verified",
   },
   introduction: {
-    eyebrow: "Bối cảnh & Định vị",
-    heading: "Hành trình tìm kiếm và đào tạo Đại sứ Tinh hoa Sắc Việt",
-    lead: "Miss Legacy là hành trình tìm kiếm và đào tạo Đại sứ Tinh hoa Sắc Việt, gắn với văn hóa, truyền thông, thương mại thực chiến và lan tỏa bản sắc Việt Nam.",
-    body: "Chương trình được định vị vượt lên khuôn khổ một cuộc thi sắc đẹp thông thường, hướng đến việc bồi dưỡng thế hệ đại sứ hội tụ tri thức, bản lĩnh, năng lực truyền thông và tư duy kết nối giá trị văn hóa với đời sống đương đại.",
+    eyebrow: "Bối cảnh & định vị chương trình",
+    heading: "Từ “thực thể bảo tàng” thành “nguồn lực kinh tế sáng tạo”",
+    lead: 'Trong bối cảnh toàn cầu hóa và chuyển đổi số, định vị thương hiệu địa phương từ di sản văn hóa là chiến lược phát triển bền vững hàng đầu. Nhằm biến kho tàng di sản vô giá của Ninh Bình và tiểu vùng liên kết (Ninh Bình - Nam Định - Hà Nam) từ "thực thể bảo tàng" thành "nguồn lực kinh tế sáng tạo", một chương trình tích hợp cấp quốc gia chính thức được hình thành.',
+    body: "Chương trình gồm hai hợp phần chính: Vinh danh Phụ nữ Kiến tạo Di sản - Legacy Women Awards (tôn vinh các giá trị nền tảng) và hành trình Đại sứ Tinh hoa Sắc Việt - Miss Legacy (tìm kiếm đại sứ trẻ lan tỏa di sản ra thế giới). Vượt khỏi khuôn khổ một cuộc thi nhan sắc thông thường, đây là hệ sinh thái Văn hóa - Truyền thông - Thương mại thực chiến, góp phần thúc đẩy ngành công nghiệp văn hóa và kinh tế số Việt Nam.",
     highlights: [
-      "Gắn kết di sản văn hóa Việt Nam với truyền thông hiện đại",
-      "Chú trọng đào tạo thực chiến và năng lực đại diện hình ảnh",
-      "Lan tỏa bản sắc Việt Nam trong giao lưu văn hóa và thương mại",
+      "Thời gian tổ chức: 3 tháng",
+      "Địa điểm: Tỉnh Ninh Bình (kết hợp các chuỗi hoạt động tại Nam Định và Hà Nam)",
+      "Đơn vị thực hiện: Công ty Cổ phần Công nghệ Truyền thông QTM",
     ],
-    imageLabel: "Hình ảnh giới thiệu Miss Legacy & Văn hóa Việt (Placeholder)",
+    imageLabel: assetsManifest.editorial.introLotus.alt,
     provenance: "verified",
   },
   mission: {
-    eyebrow: "Mục tiêu & Giá trị cốt lõi",
-    heading: "Năm Trụ cột Chiến lược",
+    eyebrow: "Mục tiêu & 5 Trụ cột chiến lược",
+    heading: "5 Trụ cột chiến lược",
     description:
-      "Định hướng phát triển xuyên suốt của Miss Legacy trong hành trình tôn vinh, đào tạo và lan tỏa giá trị Việt.",
+      "Năm trụ cột chiến lược định hướng toàn bộ hành trình Đại sứ Tinh hoa Sắc Việt – Miss Legacy.",
     pillars: [
       {
         id: "pillar-1",
         order: "01",
         title: "Tôn vinh Tinh hoa Việt",
         description:
-          "Đề cao vẻ đẹp trí tuệ, bản lĩnh, tâm hồn và những giá trị văn hóa truyền thống đặc sắc của người phụ nữ Việt Nam.",
+          "Tìm kiếm, vinh danh những người phụ nữ tiêu biểu đại diện cho vẻ đẹp trí tuệ, bản lĩnh, nhân ái và trách nhiệm. Khơi dậy khát vọng cống hiến vì cộng đồng và bản sắc dân tộc.",
         icon: "heritage",
         provenance: "verified",
       },
@@ -72,7 +68,7 @@ export const homeSeed: HomeSeedData = {
         order: "02",
         title: "Đào tạo Đại sứ Văn hóa",
         description:
-          "Bồi dưỡng kiến thức di sản, kỹ năng truyền thông, bản lĩnh sân khấu và năng lực đại diện hình ảnh chuyên nghiệp.",
+          "Xây dựng nền tảng tri thức chuyên sâu thông qua mô hình Miss Legacy Academy, trang bị toàn diện kỹ năng Ngoại giao văn hóa, Lễ tân quốc tế, Truyền thông số và ứng dụng AI trong sáng tạo nội dung.",
         icon: "academy",
         provenance: "verified",
       },
@@ -81,7 +77,7 @@ export const homeSeed: HomeSeedData = {
         order: "03",
         title: "Quảng bá Văn hóa Đương đại",
         description:
-          "Kết nối giá trị truyền thống với ngôn ngữ sáng tạo đương đại thông qua các dự án văn hóa và truyền thông đa nền tảng.",
+          "Biến mỗi thí sinh thành một chủ thể kể chuyện (Storyteller) chuyên nghiệp về Áo dài, ẩm thực, làng nghề, nghệ thuật truyền thống và danh thắng quốc gia bằng ngôn ngữ số hiện đại.",
         icon: "contemporary",
         provenance: "verified",
       },
@@ -90,7 +86,7 @@ export const homeSeed: HomeSeedData = {
         order: "04",
         title: "Lan tỏa Quốc tế & Xúc tiến Thương mại",
         description:
-          "Mở rộng giao lưu quốc tế, gắn kết câu chuyện văn hóa Việt Nam với hoạt động xúc tiến thương mại thực chiến.",
+          "Tận dụng các nền tảng số đa biên giới để đưa du lịch xanh, nông sản đặc sản vùng miền, các sản phẩm OCOP và thủ công mỹ nghệ tinh xảo tiếp cận trực tiếp với thị trường quốc tế.",
         icon: "global",
         provenance: "verified",
       },
@@ -99,17 +95,17 @@ export const homeSeed: HomeSeedData = {
         order: "05",
         title: "Kiến tạo Giá trị Bền vững",
         description:
-          "Thúc đẩy các sáng kiến cộng đồng thiết thực, tạo dựng tác động tích cực và bền vững cho xã hội.",
+          "Đảm bảo sau cuộc thi, Top thí sinh xuất sắc sẽ cam kết đồng hành lâu dài cùng các Bộ, ngành, địa phương tham gia các tuần lễ văn hóa, hoạt động đối ngoại, gây quỹ khuyến học và phát triển du lịch xanh.",
         icon: "sustainability",
         provenance: "verified",
       },
     ],
   },
   ecosystem: {
-    eyebrow: "Hệ sinh thái chương trình",
-    heading: "Cấu trúc Hệ sinh thái Miss Legacy",
+    eyebrow: "Hệ sinh thái Văn hóa - Truyền thông - Thương mại thực chiến",
+    heading: "Cấu trúc chương trình Miss Legacy",
     description:
-      "Hệ sinh thái gồm hai hợp phần chính song hành cùng các hoạt động đào tạo, truyền thông và kết nối cộng đồng.",
+      "Chương trình gồm hai hợp phần chính song hành cùng hệ thống đào tạo độc quyền, truyền hình thực tế và hoạt động văn hóa cộng đồng.",
     mainComponentsTitle: "Hai hợp phần chính",
     mainComponents: [
       {
@@ -118,42 +114,42 @@ export const homeSeed: HomeSeedData = {
         title: "Miss Legacy",
         subtitle: "Đại sứ Tinh hoa Sắc Việt",
         description:
-          "Cuộc thi và hành trình tìm kiếm, đào tạo những đại sứ mang bản sắc văn hóa Việt Nam, gắn với truyền thông và xúc tiến thương mại thực chiến.",
+          "Hành trình tìm kiếm đại sứ trẻ lan tỏa di sản ra thế giới – người phụ nữ có đủ trí tuệ, bản lĩnh và trái tim mang bản sắc văn hóa Việt Nam đến với thế giới bằng ngôn ngữ của thời đại.",
         provenance: "verified",
       },
       {
         id: "eco-awards",
         badge: "Hợp phần chính 02",
         title: "Legacy Women Awards",
-        subtitle: "Giải thưởng Vinh danh",
+        subtitle: "Vinh danh Phụ nữ Kiến tạo Di sản – Vì những giá trị làm nên di sản",
         description:
-          "Hợp phần vinh danh những người phụ nữ tiêu biểu có đóng góp nổi bật trong gìn giữ giá trị văn hóa, tri thức và lan tỏa cảm hứng cộng đồng.",
+          "Giải thưởng tôn vinh những người phụ nữ tiêu biểu đã có những đóng góp, cống hiến bền bỉ cho quê hương và đất nước, được lồng ghép trang trọng ngay trong Đêm Chung kết (Tập 5).",
         provenance: "verified",
       },
     ],
     activitiesTitle: "Hoạt động đào tạo & đồng hành",
     activitiesNote:
-      "Các hoạt động bổ trợ giúp nâng cao năng lực thực tiễn và lan tỏa giá trị của hai hợp phần chính.",
+      "Các hoạt động bổ trợ thuộc hệ sinh thái chương trình theo tài liệu Proposal.",
     activities: [
       {
         id: "act-academy",
         title: "Miss Legacy Academy",
         description:
-          "Chương trình đào tạo chuyên sâu về văn hóa, kỹ năng truyền thông, ứng xử và năng lực đại sứ.",
+          "Hệ thống Đào tạo độc quyền 1:1 và theo nhóm bởi các chuyên gia đầu ngành: Ngoại giao văn hóa, Storytelling & Làm chủ ống kính, Công nghệ số & AI, Biện luận & Diễn thuyết song ngữ Anh - Việt.",
         provenance: "verified",
       },
       {
         id: "act-reality-tv",
-        title: "Truyền hình thực tế",
+        title: "Truyền hình thực tế (5 tập)",
         description:
-          "Chuỗi nội dung ghi lại hành trình trải nghiệm, thử thách văn hóa và quá trình trưởng thành của các đại sứ.",
+          "Phát sóng trực tiếp trên các nền tảng số ghi lại hành trình khám phá Ninh Bình, Nam Định, Hà Nam, Ngày hội Tinh hoa Việt và Đêm Chung kết.",
         provenance: "verified",
       },
       {
         id: "act-community",
         title: "Hoạt động văn hóa và cộng đồng",
         description:
-          "Các chương trình giao lưu văn hóa, thiện nguyện và kết nối giá trị di sản với công chúng.",
+          "Kết nối quốc tế qua các Tuần lễ Văn hóa Việt Nam, Đại sứ Truyền cảm hứng quảng bá du lịch – OCOP tỉnh Ninh Bình và vận hành Quỹ Nhân ái hỗ trợ tài năng trẻ hiếu học.",
         provenance: "verified",
       },
     ],
