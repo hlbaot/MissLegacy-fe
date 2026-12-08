@@ -1,0 +1,32 @@
+.ml-image-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border-gold);
+  overflow: hidden;
+  text-align: center;
+}
+
+.ml-image-placeholder--on-dark {
+  background-color: var(--color-surface-dark);
+  color: var(--color-gold-light);
+}
+
+.ml-image-placeholder--on-light {
+  background-color: var(--color-ivory);
+  border-color: var(--color-border-dark);
+  color: var(--color-olive);
+}
+
+.ml-image-placeholder__label {
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-ui);
+  letter-spacing: 0.04em;
+  max-width: 36ch;
+}

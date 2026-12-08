@@ -1,0 +1,124 @@
+.ml-reality-show {
+  background-color: var(--color-white);
+  color: var(--color-text-primary);
+  padding-block: var(--section-space-mobile);
+}
+
+.ml-reality-show__header {
+  margin-bottom: var(--space-8);
+}
+
+.ml-reality-show__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.ml-episode-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.ml-episode-card__media {
+  padding: var(--space-3) var(--space-3) 0;
+}
+
+.ml-episode-card__thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.ml-episode-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+.ml-episode-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ml-episode-card__number {
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+.ml-episode-card__date {
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-forest);
+}
+
+.ml-episode-card__title {
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-subheading);
+  color: var(--color-forest);
+}
+
+.ml-episode-card__synopsis {
+  font-size: var(--text-caption);
+  line-height: var(--leading-body);
+  color: var(--color-olive);
+  flex: 1;
+}
+
+.ml-episode-card__footer {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ml-episode-card__status {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.05em;
+  color: var(--color-tropical);
+}
+
+@media (min-width: 768px) {
+  .ml-reality-show__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ml-reality-show {
+    padding-block: var(--section-space-desktop);
+  }
+
+  .ml-reality-show__header {
+    margin-bottom: var(--space-12);
+  }
+
+  .ml-reality-show__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .ml-episode-card {
+    grid-column: span 2;
+  }
+
+  .ml-episode-card--wide {
+    grid-column: span 3;
+  }
+}

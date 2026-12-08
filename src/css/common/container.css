@@ -1,0 +1,22 @@
+.ml-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-mobile);
+}
+
+.ml-container--large {
+  max-width: var(--container-large);
+}
+
+@media (min-width: 768px) {
+  .ml-container {
+    padding-inline: var(--container-padding-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ml-container {
+    padding-inline: var(--container-padding-desktop);
+  }
+}

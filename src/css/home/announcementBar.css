@@ -1,0 +1,15 @@
+.ml-announcement {
+  background-color: var(--color-tropical);
+  color: var(--color-white);
+  border-bottom: 1px solid var(--color-border-gold);
+  padding-block: var(--space-2);
+}
+
+.ml-announcement__text {
+  text-align: center;
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-ui);
+  letter-spacing: 0.02em;
+  color: var(--color-gold-light);
+}

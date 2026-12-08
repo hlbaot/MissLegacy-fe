@@ -1,0 +1,95 @@
+.ml-mission {
+  background-color: var(--color-forest);
+  color: var(--color-white);
+  padding-block: var(--section-space-mobile);
+  border-top: 1px solid var(--color-border-gold);
+  border-bottom: 1px solid var(--color-border-gold);
+}
+
+.ml-mission__header {
+  margin-bottom: var(--space-8);
+}
+
+.ml-mission__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.ml-mission__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background-color: var(--color-surface-dark);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-md);
+}
+
+.ml-mission__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ml-mission__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+  color: var(--color-gold-light);
+  flex-shrink: 0;
+}
+
+.ml-mission__order {
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.14em;
+  color: var(--color-gold);
+}
+
+.ml-mission__title {
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-subheading);
+  color: var(--color-gold-light);
+}
+
+.ml-mission__description {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-on-dark-muted);
+}
+
+@media (min-width: 768px) {
+  .ml-mission__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ml-mission {
+    padding-block: var(--section-space-desktop);
+  }
+
+  .ml-mission__header {
+    margin-bottom: var(--space-12);
+  }
+
+  .ml-mission__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .ml-mission__card {
+    grid-column: span 2;
+  }
+
+  .ml-mission__card--wide {
+    grid-column: span 3;
+  }
+}

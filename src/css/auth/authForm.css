@@ -1,0 +1,140 @@
+.ml-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ml-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ml-form-field__label {
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-forest);
+}
+
+.ml-form-field__required {
+  color: var(--color-error);
+  margin-left: 4px;
+}
+
+.ml-form-field__hint {
+  font-size: 0.78rem;
+  line-height: var(--leading-ui);
+  color: var(--color-muted);
+}
+
+.ml-form-field__error {
+  font-size: 0.8125rem;
+  line-height: var(--leading-ui);
+  color: var(--color-error);
+  font-weight: var(--font-weight-bold);
+}
+
+.ml-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-body);
+  line-height: var(--leading-ui);
+  color: var(--color-forest);
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.ml-input:focus-visible {
+  border-color: var(--color-gold-dark);
+  background-color: var(--color-white);
+}
+
+.ml-input--error {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.ml-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ml-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ml-password-wrap .ml-input {
+  padding-right: 4.5rem;
+}
+
+.ml-password-toggle {
+  position: absolute;
+  right: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-forest);
+  background-color: transparent;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.ml-password-toggle:hover:not(:disabled) {
+  background-color: var(--color-hover-on-light);
+}
+
+.ml-form-message {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-caption);
+  line-height: var(--leading-body);
+  border: 1px solid transparent;
+}
+
+.ml-form-message--info {
+  background-color: var(--color-ivory);
+  border-color: var(--color-border-gold);
+  color: var(--color-forest);
+}
+
+.ml-form-message--error {
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  color: var(--color-error);
+}
+
+.ml-form-message--success {
+  background-color: #eef7f2;
+  border-color: var(--color-tropical);
+  color: var(--color-forest);
+}
+
+.ml-auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-dark);
+  font-size: var(--text-caption);
+}
+
+.ml-auth-link {
+  color: var(--color-tropical);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.ml-auth-link:hover {
+  text-decoration: underline;
+}
