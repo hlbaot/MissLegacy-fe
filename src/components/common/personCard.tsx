@@ -1,14 +1,13 @@
 import Image from "next/image";
 import { ImagePlaceholder } from "@/src/components/common/imagePlaceholder";
+import type { PersonRecord } from "@/src/types/person.type";
 import "@/src/css/common/personCard.css";
 
-export interface PersonCardProps {
-  image: string | null;
-  imageAlt: string;
-  name: string;
-  role: string;
-  title: string;
-  description?: string;
+export interface PersonCardProps extends Pick<
+  PersonRecord,
+  "image" | "imageAlt" | "imageFit" | "imagePosition" | "name" | "role" | "title" | "description"
+> {
+  imageSizes?: string;
 }
 
 /**
@@ -18,21 +17,29 @@ export interface PersonCardProps {
 export function PersonCard({
   image,
   imageAlt,
+  imageFit,
+  imagePosition,
+  imageSizes = "100vw",
   name,
   role,
   title,
   description,
 }: PersonCardProps) {
+  const mediaClassName = image && imageFit === "contain"
+    ? "ml-person-card__media ml-person-card__media--contain"
+    : "ml-person-card__media";
+
   return (
     <article className="ml-person-card">
-      <div className="ml-person-card__media">
+      <div className={mediaClassName}>
         {image ? (
           <Image
             src={image}
             alt={imageAlt}
-            width={600}
-            height={800}
+            fill
+            sizes={imageSizes}
             className="ml-person-card__img"
+            style={{ objectPosition: imagePosition }}
           />
         ) : (
           <ImagePlaceholder

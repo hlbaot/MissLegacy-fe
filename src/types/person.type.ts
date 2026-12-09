@@ -19,6 +19,8 @@ export interface PersonRecord {
   description?: string;
   image: string | null;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
+  imagePosition?: string;
   sourcePage: number;
   displayOrder: number;
   publicationStatus: PublicationStatus;

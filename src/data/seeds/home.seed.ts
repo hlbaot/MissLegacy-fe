@@ -1,6 +1,12 @@
 import { assetsManifest } from "@/src/data/assets.manifest";
 import type { HomeSeedData } from "@/src/types/home.type";
 
+// Excerpts from the proposal's program positioning (p. 2) and objectives (pp. 3–4).
+const missLegacyPurpose = "tìm kiếm đại sứ trẻ lan tỏa di sản ra thế giới";
+const legacyWomenAwardsPurpose = "tôn vinh các giá trị nền tảng";
+const missionSummary =
+  "Tìm kiếm, vinh danh những người phụ nữ tiêu biểu đại diện cho vẻ đẹp trí tuệ, bản lĩnh, nhân ái và trách nhiệm.";
+
 /**
  * Verbatim homepage seed data grounded directly in Proposal PDF Pages 1-6, 9-10.
  */
@@ -39,7 +45,7 @@ export const homeSeed: HomeSeedData = {
     eyebrow: "Bối cảnh & định vị chương trình",
     heading: "Từ “thực thể bảo tàng” thành “nguồn lực kinh tế sáng tạo”",
     lead: 'Trong bối cảnh toàn cầu hóa và chuyển đổi số, định vị thương hiệu địa phương từ di sản văn hóa là chiến lược phát triển bền vững hàng đầu. Nhằm biến kho tàng di sản vô giá của Ninh Bình và tiểu vùng liên kết (Ninh Bình - Nam Định - Hà Nam) từ "thực thể bảo tàng" thành "nguồn lực kinh tế sáng tạo", một chương trình tích hợp cấp quốc gia chính thức được hình thành.',
-    body: "Chương trình gồm hai hợp phần chính: Vinh danh Phụ nữ Kiến tạo Di sản - Legacy Women Awards (tôn vinh các giá trị nền tảng) và hành trình Đại sứ Tinh hoa Sắc Việt - Miss Legacy (tìm kiếm đại sứ trẻ lan tỏa di sản ra thế giới). Vượt khỏi khuôn khổ một cuộc thi nhan sắc thông thường, đây là hệ sinh thái Văn hóa - Truyền thông - Thương mại thực chiến, góp phần thúc đẩy ngành công nghiệp văn hóa và kinh tế số Việt Nam.",
+    body: `Chương trình gồm hai hợp phần chính: Vinh danh Phụ nữ Kiến tạo Di sản - Legacy Women Awards (${legacyWomenAwardsPurpose}) và hành trình Đại sứ Tinh hoa Sắc Việt - Miss Legacy (${missLegacyPurpose}). Vượt khỏi khuôn khổ một cuộc thi nhan sắc thông thường, đây là hệ sinh thái Văn hóa - Truyền thông - Thương mại thực chiến, góp phần thúc đẩy ngành công nghiệp văn hóa và kinh tế số Việt Nam.`,
     highlights: [
       "Thời gian tổ chức: 3 tháng",
       "Địa điểm: Tỉnh Ninh Bình (kết hợp các chuỗi hoạt động tại Nam Định và Hà Nam)",
@@ -49,6 +55,7 @@ export const homeSeed: HomeSeedData = {
     provenance: "verified",
   },
   mission: {
+    summary: missionSummary,
     eyebrow: "Mục tiêu & 5 Trụ cột chiến lược",
     heading: "5 Trụ cột chiến lược",
     description:
@@ -58,8 +65,7 @@ export const homeSeed: HomeSeedData = {
         id: "pillar-1",
         order: "01",
         title: "Tôn vinh Tinh hoa Việt",
-        description:
-          "Tìm kiếm, vinh danh những người phụ nữ tiêu biểu đại diện cho vẻ đẹp trí tuệ, bản lĩnh, nhân ái và trách nhiệm. Khơi dậy khát vọng cống hiến vì cộng đồng và bản sắc dân tộc.",
+        description: `${missionSummary} Khơi dậy khát vọng cống hiến vì cộng đồng và bản sắc dân tộc.`,
         icon: "heritage",
         provenance: "verified",
       },
@@ -112,6 +118,7 @@ export const homeSeed: HomeSeedData = {
         id: "eco-miss-legacy",
         badge: "Hợp phần chính 01",
         title: "Miss Legacy",
+        summary: missLegacyPurpose,
         subtitle: "Đại sứ Tinh hoa Sắc Việt",
         description:
           "Hành trình tìm kiếm đại sứ trẻ lan tỏa di sản ra thế giới – người phụ nữ có đủ trí tuệ, bản lĩnh và trái tim mang bản sắc văn hóa Việt Nam đến với thế giới bằng ngôn ngữ của thời đại.",
@@ -121,6 +128,7 @@ export const homeSeed: HomeSeedData = {
         id: "eco-awards",
         badge: "Hợp phần chính 02",
         title: "Legacy Women Awards",
+        summary: legacyWomenAwardsPurpose,
         subtitle: "Vinh danh Phụ nữ Kiến tạo Di sản – Vì những giá trị làm nên di sản",
         description:
           "Giải thưởng tôn vinh những người phụ nữ tiêu biểu đã có những đóng góp, cống hiến bền bỉ cho quê hương và đất nước, được lồng ghép trang trọng ngay trong Đêm Chung kết (Tập 5).",

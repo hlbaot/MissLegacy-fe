@@ -9,6 +9,11 @@ interface PeopleGroupSectionProps {
   surface?: "forest" | "olive";
 }
 
+const imageSizes = {
+  standard: "(min-width: 1440px) 320px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 540px) 50vw, 100vw",
+  five: "(min-width: 1440px) 250px, (min-width: 1280px) 20vw, (min-width: 768px) 33vw, (min-width: 540px) 50vw, 100vw",
+};
+
 /**
  * Editorial people directory section for Organizers, Advisors, Main/Guest Mentors, and Judges.
  */
@@ -22,10 +27,7 @@ export function PeopleGroupSection({
     (a, b) => a.displayOrder - b.displayOrder
   );
 
-  const leadMembers =
-    layout === "leadership-split" ? sortedMembers.slice(0, 3) : [];
-  const restMembers =
-    layout === "leadership-split" ? sortedMembers.slice(3) : sortedMembers;
+  const sizes = layout === "five" ? imageSizes.five : imageSizes.standard;
 
   return (
     <section
@@ -55,34 +57,15 @@ export function PeopleGroupSection({
           </p>
         ) : null}
 
-        {leadMembers.length > 0 ? (
-          <div className="ml-people-grid ml-people-grid--lead">
-            {leadMembers.map((member) => (
-              <PersonCard
-                key={member.id}
-                image={member.image}
-                imageAlt={member.imageAlt}
-                name={member.name}
-                role={member.role}
-                title={member.title}
-                description={member.description}
-              />
-            ))}
-          </div>
-        ) : null}
-
-        <div
-          className={`ml-people-grid ${
-            layout === "five"
-              ? "ml-people-grid--five"
-              : "ml-people-grid--standard"
-          }`}
-        >
-          {restMembers.map((member) => (
+        <div className={`ml-people-grid ml-people-grid--${layout}`}>
+          {sortedMembers.map((member) => (
             <PersonCard
               key={member.id}
               image={member.image}
               imageAlt={member.imageAlt}
+              imageFit={member.imageFit}
+              imagePosition={member.imagePosition}
+              imageSizes={sizes}
               name={member.name}
               role={member.role}
               title={member.title}

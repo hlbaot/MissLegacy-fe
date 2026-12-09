@@ -17,11 +17,17 @@
 }
 
 .ml-person-card__img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
   object-position: top center;
-  display: block;
+}
+
+.ml-person-card__media--contain {
+  background-color: var(--color-white);
+}
+
+.ml-person-card__media--contain .ml-person-card__img {
+  object-fit: contain;
+  object-position: center;
 }
 
 .ml-person-card__caption {

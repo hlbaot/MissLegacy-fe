@@ -6,3 +6,4 @@ export { ContestantCard } from "./contestantCard";
 export { NewsCard } from "./newsCard";
 export { PageHero } from "./pageHero";
 export { PersonCard } from "./personCard";
+export { BackToTop } from "./backToTop";

@@ -42,12 +42,12 @@ export const assetsManifest: AssetsManifest = {
   editorial: {
     heroKeyVisual: {
       id: "editorial-hero",
-      src: null,
-      plannedPath: "/images/backgrounds/home-hero.webp",
+      src: "/images/bg_home.png",
+      plannedPath: "/images/bg_home.png",
       alt: "Thủy Đình Tràng An – Đại Sứ Tinh Hoa Sắc Việt Miss Legacy",
       sourcePage: 1,
       aspectRatio: "16/9",
-      status: "pending_extraction",
+      status: "ready",
     },
     mediaPatronageBg: {
       id: "editorial-media-patronage-bg",
@@ -60,12 +60,12 @@ export const assetsManifest: AssetsManifest = {
     },
     introLotus: {
       id: "editorial-intro-lotus",
-      src: null,
-      plannedPath: "/images/editorial/lotus-intro.png",
+      src: "/images/hoa_sen.png",
+      plannedPath: "/images/hoa_sen.png",
       alt: "Hoa sen – Bối cảnh & định vị chương trình Miss Legacy",
       sourcePage: 2,
       aspectRatio: "4/3",
-      status: "pending_extraction",
+      status: "ready",
     },
     journeyHeritage: {
       id: "editorial-journey",
@@ -89,12 +89,12 @@ export const assetsManifest: AssetsManifest = {
   awards: {
     crownPrimary: {
       id: "award-crown",
-      src: null,
-      plannedPath: "/images/awards/crown.png",
+      src: "/images/vuong_mien.png",
+      plannedPath: "/images/vuong_mien.png",
       alt: "Vương miện Đại sứ Tinh hoa Sắc Việt",
       sourcePage: 11,
       aspectRatio: "4/3",
-      status: "pending_extraction",
+      status: "ready",
     },
     specialTitlesVisual: {
       id: "award-special-titles",

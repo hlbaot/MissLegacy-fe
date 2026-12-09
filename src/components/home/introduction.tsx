@@ -1,8 +1,5 @@
-import {
-  Container,
-  ImagePlaceholder,
-  SectionTitle,
-} from "@/src/components/common";
+import Image from "next/image";
+import { Container, SectionTitle } from "@/src/components/common";
 import type { IntroductionData } from "@/src/types/home.type";
 import "@/src/css/home/introduction.css";
 
@@ -43,11 +40,13 @@ export function Introduction({ data }: IntroductionProps) {
             </ul>
           </div>
 
-          <div>
-            <ImagePlaceholder
-              aspectRatio="4/3"
-              label={data.imageLabel}
-              tone="on-light"
+          <div className="ml-intro__visual">
+            <Image
+              src="/images/hoa_sen.png"
+              alt={data.imageLabel}
+              width={1291}
+              height={1218}
+              className="ml-intro__image"
             />
           </div>
         </div>

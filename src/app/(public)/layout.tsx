@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
+import { BackToTop } from "@/src/components/common";
 import { Footer } from "@/src/components/footer";
 import { Header } from "@/src/components/header";
 import { AnnouncementBar } from "@/src/components/home/announcementBar";
@@ -16,6 +17,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer config={layoutSeed.footer} logo={layoutSeed.header.logo} />
+      <BackToTop />
     </>
   );
 }

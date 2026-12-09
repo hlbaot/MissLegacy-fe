@@ -1,0 +1,301 @@
+.ml-sp {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgb(191 148 57 / 10%), transparent 66%),
+    var(--color-forest);
+  color: var(--color-ivory);
+  padding-block: clamp(36px, 5vh, 56px);
+  border-top: 1px solid var(--color-border-gold);
+  border-bottom: 1px solid var(--color-border-gold);
+  overflow-x: clip;
+}
+
+.ml-sp::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background:
+    linear-gradient(45deg, transparent 42%, rgb(219 179 79 / 35%) 44% 54%, transparent 56%) 0 0 / 8px 8px,
+    linear-gradient(-45deg, transparent 42%, rgb(219 179 79 / 35%) 44% 54%, transparent 56%) 0 0 / 8px 8px;
+  mask-image: linear-gradient(90deg, transparent, #000 30% 70%, transparent);
+  pointer-events: none;
+}
+
+.ml-sp__container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+
+.ml-sp__header {
+  text-align: center;
+  margin-bottom: clamp(20px, 3vh, 36px);
+  animation: mlSpFadeIn 0.6s ease-out both;
+}
+
+.ml-sp__header::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 14px auto 0;
+  border: 1px solid var(--color-gold);
+  outline: 1px solid rgb(219 179 79 / 38%);
+  outline-offset: 4px;
+  transform: rotate(45deg);
+}
+
+.ml-sp__eyebrow {
+  font-family: var(--font-serif);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  margin-bottom: 6px;
+}
+
+.ml-sp__heading {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.5vw, 56px);
+  font-weight: var(--font-weight-bold);
+  font-style: italic;
+  line-height: 1.15;
+  padding-block: 0.06em;
+  color: var(--color-gold-light);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ml-sp__heading {
+    background-image: var(--gradient-gold-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Mobile-first layout: figure on top, pillars 01 -> 05 stacked */
+.ml-sp__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.ml-sp__center {
+  order: -1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  animation: mlSpFadeIn 0.7s ease-out both;
+}
+
+.ml-sp__portrait-frame {
+  position: absolute;
+  top: 6%;
+  width: min(86%, 510px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(219 179 79 / 43%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(219 179 79 / 17%), transparent 70%);
+  pointer-events: none;
+}
+
+.ml-sp__portrait-frame::before,
+.ml-sp__portrait-frame::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+
+.ml-sp__portrait-frame::before {
+  inset: 2.5%;
+  border: 1px dashed rgb(219 179 79 / 40%);
+}
+
+.ml-sp__portrait-frame::after {
+  inset: 5%;
+  border: 1px solid rgb(219 179 79 / 27%);
+}
+
+.ml-sp__figure-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ml-sp__figure {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.ml-sp__col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: mlSpFadeIn 0.75s ease-out both;
+}
+
+.ml-sp__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ml-sp__order {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+}
+
+.ml-sp__divider {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-gold) 0%,
+    rgba(212, 175, 55, 0.45) 55%,
+    transparent 100%
+  );
+  margin-block: 4px 6px;
+}
+
+.ml-sp__divider::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  inset-inline-start: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--color-gold);
+  transform: rotate(45deg);
+}
+
+.ml-sp__item-title {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  color: var(--color-gold-light);
+}
+
+.ml-sp__item-desc {
+  font-family: var(--font-serif);
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.65;
+  color: var(--color-ivory);
+  opacity: 0.94;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Tablet: 768px - 1199px */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .ml-sp__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+    align-items: start;
+  }
+
+  .ml-sp__center {
+    grid-column: 1 / -1;
+  }
+
+  .ml-sp__col {
+    display: contents;
+  }
+
+  .ml-sp__figure-wrap {
+    max-width: 600px;
+  }
+}
+
+/* Desktop >= 1200px: transparent cutout centered between left (01-03) and right (04-05) columns */
+@media (min-width: 1200px) {
+  .ml-sp {
+    min-height: calc(100vh - 80px);
+    min-height: calc(100svh - 80px);
+    display: flex;
+    align-items: center;
+    padding-top: clamp(24px, 3vh, 40px);
+    padding-bottom: clamp(20px, 2.5vh, 36px);
+  }
+
+  .ml-sp__container {
+    max-width: 1500px;
+    padding-inline: clamp(24px, 3vw, 48px);
+  }
+
+  .ml-sp__header {
+    margin-bottom: clamp(16px, 2.2vh, 28px);
+  }
+
+  .ml-sp__layout {
+    grid-template-columns: 28fr 44fr 28fr;
+    gap: clamp(16px, 2vw, 32px);
+    align-items: center;
+  }
+
+  .ml-sp__center {
+    order: 0;
+    align-self: end;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .ml-sp__figure-wrap {
+    display: flex;
+    max-width: 100%;
+  }
+
+  .ml-sp__figure {
+    width: auto;
+    max-width: 100%;
+    max-height: 82vh;
+  }
+
+  .ml-sp__col {
+    gap: clamp(14px, 1.8vh, 24px);
+  }
+
+  .ml-sp__col--right {
+    gap: clamp(22px, 3vh, 36px);
+  }
+}
+
+@keyframes mlSpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-sp__header,
+  .ml-sp__center,
+  .ml-sp__col {
+    animation: none;
+  }
+}

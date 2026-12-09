@@ -1,27 +1,24 @@
-import {
-  Container,
-  ImagePlaceholder,
-  PageHero,
-  SectionTitle,
-} from "@/src/components/common";
+import Image from "next/image";
+import { AboutHeroBanner } from "@/src/components/about/aboutHeroBanner";
+import { AboutIntroSection } from "@/src/components/about/aboutIntroSection";
+import { Container, SectionTitle } from "@/src/components/common";
 import { CallToAction } from "@/src/components/home/callToAction";
+import { StrategicPillars } from "@/src/components/gioi-thieu/strategicPillars";
 import { Ecosystem } from "@/src/components/home/ecosystem";
-import { Introduction } from "@/src/components/home/introduction";
-import { Mission } from "@/src/components/home/mission";
 import { DirectorSection } from "@/src/components/people/directorSection";
 import { PeopleGroupSection } from "@/src/components/people/peopleGroupSection";
+import { aboutSeed } from "@/src/data/seeds/about.seed";
 import { advisorsSeed } from "@/src/data/seeds/advisors.seed";
 import { ctaSeed } from "@/src/data/seeds/cta.seed";
 import { directorsSeed } from "@/src/data/seeds/directors.seed";
 import { ecosystemSeed } from "@/src/data/seeds/ecosystem.seed";
 import { homeSeed } from "@/src/data/seeds/home.seed";
 import { organizersSeed } from "@/src/data/seeds/organizers.seed";
-import { gioiThieuSeed } from "@/src/data/seeds/pages.seed";
 import "@/src/css/pages.css";
 
 /**
- * Full About Miss Legacy view combining editorial positioning, 5 pillars,
- * Legacy Women Awards (Page 5), Organizers (Page 15), Advisors (Page 16), and Chief Director (Page 20).
+ * Full About Miss Legacy view combining dedicated Slide 35/01 banner, Slide 06 intro,
+ * 5 pillars, Legacy Women Awards (Page 5), Organizers (Page 15), Advisors (Page 16), and Chief Director (Page 20).
  */
 export function GioiThieu() {
   const { legacyWomenAwards } = ecosystemSeed;
@@ -29,9 +26,19 @@ export function GioiThieu() {
 
   return (
     <>
-      <PageHero data={gioiThieuSeed.hero} />
-      <Introduction data={homeSeed.introduction} />
-      <Mission data={homeSeed.mission} />
+      <AboutHeroBanner
+        title="Đại sứ Tinh hoa Sắc Việt"
+        sloganVi={homeSeed.hero.sloganVi}
+        sloganEn={homeSeed.hero.sloganEn}
+      />
+      <AboutIntroSection
+        eyebrow="GIỚI THIỆU CHƯƠNG TRÌNH"
+        heading="Miss Legacy"
+        body={aboutSeed.positioningQuote}
+        imageSrc="/images/image.png"
+        imageAlt="Cảnh quan sông nước Ninh Bình – Slide 06 PDF"
+      />
+      <StrategicPillars pillars={homeSeed.mission.pillars} />
       <Ecosystem data={homeSeed.ecosystem} />
 
       <section
@@ -61,11 +68,13 @@ export function GioiThieu() {
               </p>
             </div>
 
-            <div>
-              <ImagePlaceholder
-                aspectRatio="4/3"
-                label="Vinh danh Phụ nữ Kiến tạo Di sản – Legacy Women Awards (Trang 05)"
-                tone="on-dark"
+            <div className="flex items-center justify-center">
+              <Image
+                src="/images/hoa_sen.png"
+                alt="Vinh danh Phụ nữ Kiến tạo Di sản – Legacy Women Awards (Trang 05)"
+                width={1291}
+                height={1218}
+                className="w-full max-w-[520px] h-auto block object-contain"
               />
             </div>
           </div>

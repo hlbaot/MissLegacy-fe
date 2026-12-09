@@ -21,6 +21,19 @@
   margin-bottom: var(--space-6);
 }
 
+.ml-awards__grand-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ml-awards__grand-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .ml-awards__grand-content {
   display: flex;
   flex-direction: column;

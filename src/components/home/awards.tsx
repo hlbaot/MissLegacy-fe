@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Container,
   ImagePlaceholder,
@@ -36,11 +37,13 @@ export function Awards({ data }: AwardsProps) {
         </div>
 
         <article className="ml-awards__grand">
-          <div>
-            <ImagePlaceholder
-              aspectRatio="4/3"
-              label={grandAward.imageLabel ?? data.awardVisualLabel}
-              tone="on-dark"
+          <div className="ml-awards__grand-visual">
+            <Image
+              src="/images/vuong_mien.png"
+              alt={grandAward.imageLabel ?? data.awardVisualLabel}
+              width={1774}
+              height={887}
+              className="ml-awards__grand-image"
             />
           </div>
 

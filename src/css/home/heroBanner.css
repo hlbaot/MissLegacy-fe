@@ -1,7 +1,9 @@
 .ml-hero {
+  --hero-bg-image: url("/images/bg_home.png");
   position: relative;
   width: 100%;
-  min-height: clamp(500px, 72vh, 760px);
+  min-height: calc(100vh - 106px);
+  min-height: calc(100svh - 106px);
   display: flex;
   align-items: center;
   background-color: var(--color-forest);
@@ -96,23 +98,37 @@
 
 @media (max-width: 767px) {
   .ml-hero {
-    min-height: 520px;
-    align-items: flex-end;
+    align-items: center;
     background-image:
       linear-gradient(
         180deg,
-        rgba(11, 45, 35, 0.25) 0%,
-        rgba(11, 45, 35, 0.62) 48%,
-        rgba(11, 45, 35, 0.88) 100%
+        rgba(11, 45, 35, 0.35) 0%,
+        rgba(11, 45, 35, 0.62) 50%,
+        rgba(11, 45, 35, 0.82) 100%
       ),
       var(--hero-bg-image, var(--gradient-forest-hero));
     background-position: 74% top;
+  }
+
+  .ml-hero__content {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .ml-hero__slogans {
+    align-items: center;
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .ml-hero__ctas {
+    justify-content: center;
   }
 }
 
 @media (min-width: 1024px) {
   .ml-hero {
-    min-height: clamp(580px, 78vh, 800px);
     padding-block: var(--section-space-desktop);
     background-position: center center;
   }

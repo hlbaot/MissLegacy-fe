@@ -1,13 +1,12 @@
 import { Container } from "@/src/components/common";
 import { Awards } from "@/src/components/home/awards";
 import { CallToAction } from "@/src/components/home/callToAction";
-import { Ecosystem } from "@/src/components/home/ecosystem";
 import { FeaturedContestants } from "@/src/components/home/featuredContestants";
 import { Gallery } from "@/src/components/home/gallery";
 import { HeroBanner } from "@/src/components/home/heroBanner";
 import { Introduction } from "@/src/components/home/introduction";
 import { MediaPatronageSection } from "@/src/components/home/mediaPatronageSection";
-import { Mission } from "@/src/components/home/mission";
+import { MissionOverview } from "@/src/components/home/missionOverview";
 import { NewsSection } from "@/src/components/home/newsSection";
 import { RealityShow } from "@/src/components/home/realityShow";
 import { Sponsors } from "@/src/components/home/sponsors";
@@ -34,8 +33,10 @@ export function TrangChu() {
     <>
       <HeroBanner data={homeSeed.hero} />
       <Introduction data={homeSeed.introduction} />
-      <Mission data={homeSeed.mission} />
-      <Ecosystem data={homeSeed.ecosystem} />
+      <MissionOverview
+        mission={homeSeed.mission.summary}
+        ecosystem={homeSeed.ecosystem}
+      />
       <Timeline data={timelineSeed} />
       <Awards data={awardsSeed} />
       <FeaturedContestants

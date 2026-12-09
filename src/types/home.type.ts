@@ -48,6 +48,7 @@ export interface MissionPillarItem {
 }
 
 export interface MissionData {
+  summary: string;
   eyebrow: string;
   heading: string;
   description: string;
@@ -59,6 +60,7 @@ export interface EcosystemMainComponent {
   badge: string;
   title: string;
   subtitle: string;
+  summary: string;
   description: string;
   provenance: ContentProvenance;
 }
