@@ -7,6 +7,7 @@ import "@/src/css/home/timeline.css";
 
 interface TimelineProps {
   data: TimelineData;
+  showJourneyCta?: boolean;
 }
 
 /**
@@ -14,7 +15,7 @@ interface TimelineProps {
  * 1. One-time Scroll Reveal (`hasRevealed`) via IntersectionObserver.
  * 2. Real-time date status (`eventStatus`) in Asia/Ho_Chi_Minh timezone.
  */
-export function Timeline({ data }: TimelineProps) {
+export function Timeline({ data, showJourneyCta = true }: TimelineProps) {
   const {
     sectionRef,
     listRef,
@@ -92,16 +93,18 @@ export function Timeline({ data }: TimelineProps) {
             </ol>
           </div>
 
-          <div className="ml-timeline__footer">
-            <Button
-              variant="secondary"
-              size="md"
-              tone="on-light"
-              href="/hanh-trinh"
-            >
-              Xem chi tiết Hành trình Miss Legacy
-            </Button>
-          </div>
+          {showJourneyCta ? (
+            <div className="ml-timeline__footer">
+              <Button
+                variant="secondary"
+                size="md"
+                tone="on-light"
+                href="/hanh-trinh"
+              >
+                Xem chi tiết Hành trình Miss Legacy
+              </Button>
+            </div>
+          ) : null}
         </div>
       </Container>
     </section>

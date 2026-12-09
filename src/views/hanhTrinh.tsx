@@ -27,7 +27,7 @@ export function HanhTrinh() {
   return (
     <>
       <PageHero data={hanhTrinhSeed.hero} />
-      <Timeline data={timelineSeed} />
+      <Timeline data={timelineSeed} showJourneyCta={false} />
       <RealityShow data={realityShowSeed} />
 
       <section
