@@ -1,24 +1,25 @@
 .ml-auth-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 1.15rem;
 }
 
 .ml-form-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 0.45rem;
 }
 
 .ml-form-field__label {
-  font-size: var(--text-caption);
+  font-size: 0.8125rem;
   font-weight: var(--font-weight-bold);
+  letter-spacing: 0.02em;
   color: var(--color-forest);
 }
 
 .ml-form-field__required {
-  color: var(--color-error);
-  margin-left: 4px;
+  color: var(--color-gold-dark);
+  margin-left: 3px;
 }
 
 .ml-form-field__hint {
@@ -36,22 +37,33 @@
 
 .ml-input {
   width: 100%;
-  min-height: 44px;
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-body);
+  min-height: 46px;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.96rem;
   line-height: var(--leading-ui);
   color: var(--color-forest);
-  background-color: var(--color-ivory);
-  border: 1px solid var(--color-border-dark);
-  border-radius: var(--radius-sm);
+  background-color: #f7f5ee;
+  border: 1px solid rgba(11, 45, 35, 0.14);
+  border-radius: 8px;
   transition:
     border-color var(--transition-fast),
-    background-color var(--transition-fast);
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ml-input::placeholder {
+  color: rgba(74, 85, 70, 0.56);
+}
+
+.ml-input:hover:not(:disabled) {
+  border-color: rgba(166, 124, 36, 0.45);
 }
 
 .ml-input:focus-visible {
+  outline: none;
   border-color: var(--color-gold-dark);
   background-color: var(--color-white);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
 }
 
 .ml-input--error {
@@ -71,38 +83,67 @@
 }
 
 .ml-password-wrap .ml-input {
-  padding-right: 4.5rem;
+  padding-right: 4rem;
 }
 
 .ml-password-toggle {
   position: absolute;
-  right: var(--space-2);
+  right: 0.5rem;
   min-height: 32px;
-  padding: 0 var(--space-2);
+  padding: 0 0.65rem;
   font-size: 0.78rem;
   font-weight: var(--font-weight-bold);
-  color: var(--color-forest);
+  color: var(--color-olive);
   background-color: transparent;
-  border: 1px solid var(--color-border-dark);
-  border-radius: var(--radius-sm);
+  border: 0;
+  border-radius: 6px;
   cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .ml-password-toggle:hover:not(:disabled) {
-  background-color: var(--color-hover-on-light);
+  color: var(--color-forest);
+  background-color: rgba(11, 45, 35, 0.06);
+}
+
+.ml-auth-form .ml-button--primary {
+  min-height: 48px;
+  border-radius: 8px;
+  background: linear-gradient(
+    135deg,
+    #d4af37 0%,
+    #e6cb74 52%,
+    #c69c29 100%
+  );
+  border-color: transparent;
+  color: var(--color-forest);
+  letter-spacing: 0.05em;
+  box-shadow: 0 6px 18px rgba(166, 124, 36, 0.22);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    filter var(--transition-fast);
+}
+
+.ml-auth-form .ml-button--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(166, 124, 36, 0.3);
+  filter: brightness(1.03);
 }
 
 .ml-form-message {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-caption);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
   line-height: var(--leading-body);
   border: 1px solid transparent;
 }
 
 .ml-form-message--info {
-  background-color: var(--color-ivory);
-  border-color: var(--color-border-gold);
+  background-color: #f7f4e8;
+  border-color: rgba(212, 175, 55, 0.4);
   color: var(--color-forest);
 }
 
@@ -125,16 +166,20 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border-dark);
-  font-size: var(--text-caption);
+  margin-top: var(--space-1);
+  border-top: 1px solid rgba(11, 45, 35, 0.1);
+  font-size: 0.85rem;
 }
 
 .ml-auth-link {
   color: var(--color-tropical);
   font-weight: var(--font-weight-bold);
   text-decoration: none;
+  transition: color var(--transition-fast);
 }
 
 .ml-auth-link:hover {
+  color: var(--color-gold-dark);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }

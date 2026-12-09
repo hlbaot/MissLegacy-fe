@@ -11,7 +11,7 @@ interface AuthShellProps {
 }
 
 /**
- * Responsive two-column desktop / compact one-column mobile authentication layout.
+ * Unified luxury heritage editorial authentication frame with atmospheric Tràng An backdrop.
  */
 export function AuthShell({ copy, children }: AuthShellProps) {
   const { brandPanel } = authSeed;
@@ -19,8 +19,11 @@ export function AuthShell({ copy, children }: AuthShellProps) {
   return (
     <section aria-labelledby="auth-page-title" className="ml-auth-shell">
       <Container size="default">
-        <div className="ml-auth-shell__grid">
-          <aside className="ml-auth-shell__brand" aria-label="Thông tin thương hiệu">
+        <div className="ml-auth-shell__frame">
+          <aside
+            className="ml-auth-shell__brand"
+            aria-label="Thông tin thương hiệu"
+          >
             <div className="ml-auth-shell__brand-header">
               <Image
                 src={brandPanel.logoSrc}
@@ -37,23 +40,22 @@ export function AuthShell({ copy, children }: AuthShellProps) {
               </div>
             </div>
 
-            <div className="ml-auth-shell__brand-details">
-              <ul className="ml-auth-shell__highlights">
-                {brandPanel.highlights.map((item) => (
-                  <li key={item} className="ml-auth-shell__highlight">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <p className="ml-auth-shell__disclaimer">
+            <div className="ml-auth-shell__brand-footer">
+              <div className="ml-auth-shell__hairline" aria-hidden="true" />
+              <p className="ml-auth-shell__quote">
+                “Tinh Hoa Sắc Việt - Tỏa Sáng Toàn Cầu”
+              </p>
+              <p className="ml-auth-shell__quote-en">
+                From Vietnamese Legacy to Global Identity
+              </p>
+              <p className="ml-auth-shell__footnote">
                 {brandPanel.previewDisclaimer}
               </p>
             </div>
           </aside>
 
           <div className="ml-auth-shell__card">
-            <header>
+            <header className="ml-auth-shell__header">
               <p className="ml-auth-shell__eyebrow">{copy.eyebrow}</p>
               <h1 id="auth-page-title" className="ml-auth-shell__title">
                 {copy.title}

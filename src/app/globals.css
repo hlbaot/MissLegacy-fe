@@ -32,6 +32,8 @@
   --color-surface-forest-mid: #0F3E30;
   --color-surface-forest-deep: #09241C;
   --color-surface-light: var(--color-ivory);
+  --color-surface-paper: #FAF9EF;
+  --color-surface-sand: #F3EFDD;
   --color-surface-white: var(--color-white);
 
   /* Background Image Overlays (for future public/images/backgrounds integration) */

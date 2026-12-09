@@ -18,26 +18,18 @@ export function Introduction({ data }: IntroductionProps) {
       className="ml-intro"
     >
       <Container size="default">
+        <SectionTitle
+          id="intro-heading"
+          eyebrow={data.eyebrow}
+          heading={data.heading}
+          tone="on-light"
+          className="ml-intro__heading"
+        />
+
         <div className="ml-intro__grid">
           <div className="ml-intro__content">
-            <SectionTitle
-              id="intro-heading"
-              eyebrow={data.eyebrow}
-              heading={data.heading}
-              align="left"
-              headingAs="h2"
-              tone="on-light"
-            />
             <p className="ml-intro__lead">{data.lead}</p>
             <p className="ml-intro__body">{data.body}</p>
-
-            <ul className="ml-intro__highlights">
-              {data.highlights.map((item) => (
-                <li key={item} className="ml-intro__highlight-item">
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="ml-intro__visual">
@@ -46,10 +38,19 @@ export function Introduction({ data }: IntroductionProps) {
               alt={data.imageLabel}
               width={1291}
               height={1218}
+              sizes="(min-width: 1280px) 430px, (min-width: 768px) 37vw, (min-width: 480px) 350px, 90vw"
               className="ml-intro__image"
             />
           </div>
         </div>
+
+        <ul className="ml-intro__highlights" role="list">
+          {data.highlights.map((item) => (
+            <li key={item} className="ml-intro__highlight-item">
+              {item}
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

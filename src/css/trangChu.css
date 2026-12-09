@@ -1,7 +1,7 @@
 .ml-media-band {
-  background-color: var(--color-ivory);
+  background-color: var(--color-forest);
   padding-block: var(--section-space-mobile);
-  border-top: 1px solid var(--color-border-dark);
+  border-top: 1px solid var(--color-border-gold);
 }
 
 .ml-media-band__grid {
@@ -18,6 +18,6 @@
 
   .ml-media-band__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-8);
+    column-gap: clamp(2rem, 5vw, 4rem);
   }
 }

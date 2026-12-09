@@ -50,13 +50,6 @@ export function PeopleGroupSection({
           />
         </div>
 
-        {data.publicationStatus === "proposal_pending_confirmation" ? (
-          <p className="ml-people-section__status-note" role="note">
-            Danh sách theo tài liệu Proposal (Trang {data.sourcePage}) — trạng
-            thái dự kiến, cập nhật theo xác nhận chính thức của Ban Tổ Chức.
-          </p>
-        ) : null}
-
         <div className={`ml-people-grid ml-people-grid--${layout}`}>
           {sortedMembers.map((member) => (
             <PersonCard

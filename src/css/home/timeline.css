@@ -1,152 +1,272 @@
 .ml-timeline {
-  background-color: var(--color-ivory);
-  color: var(--color-text-primary);
-  padding-block: var(--section-space-mobile);
+  --timeline-sticky-top: 104px;
+  --timeline-rail-offset: clamp(1.25rem, 3vw, 2.25rem);
+  --timeline-reveal-duration: 500ms;
+  --timeline-reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  scroll-margin-top: 84px;
+  background: radial-gradient(
+      ellipse at 10% 0%,
+      var(--color-surface-sand),
+      transparent 65%
+    ),
+    var(--color-ivory);
+  color: var(--color-forest);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
 }
 
-.ml-timeline__header {
-  margin-bottom: var(--space-6);
+.ml-timeline__layout {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.ml-timeline__intro {
+  min-width: 0;
+}
+
+.ml-timeline__intro .ml-section-title__heading {
+  font-size: clamp(2rem, 1.35rem + 2.3vw, 3.35rem);
 }
 
 .ml-timeline__notice {
-  max-width: 72ch;
-  margin: 0 auto var(--space-8);
+  margin-top: var(--space-6);
+  max-width: 60ch;
   padding: var(--space-3) var(--space-4);
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border-gold);
-  border-left: 3px solid var(--color-gold-dark);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-caption);
-  line-height: var(--leading-ui);
+  border-inline-start: 2px solid var(--color-gold-dark);
+  background-color: var(--color-surface-sand);
   color: var(--color-olive);
-  text-align: center;
+  font-size: var(--text-caption);
+  line-height: var(--leading-body);
+}
+
+.ml-timeline__schedule {
+  min-width: 0;
+}
+
+/* Vertical Timeline rail: reveals once on scroll and stays visible */
+.ml-timeline__track-wrap {
+  position: relative;
+}
+
+.ml-timeline__rail {
+  position: absolute;
+  inset-block: var(--space-6);
+  inset-inline-start: 5px;
+  width: 2px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ml-timeline__line {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(166, 124, 36, 0.45);
+  border-radius: 1px;
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  transition:
+    transform 650ms var(--timeline-reveal-ease),
+    opacity 450ms var(--timeline-reveal-ease);
+}
+
+.ml-timeline__rail[data-revealed="true"] .ml-timeline__line {
+  transform: scaleY(1);
+  opacity: 1;
 }
 
 .ml-timeline__list {
   position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
   list-style: none;
   margin: 0;
-  padding: 0 0 0 var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+  padding: 0 0 0 var(--timeline-rail-offset);
 }
 
-.ml-timeline__list::before {
-  content: "";
-  position: absolute;
-  top: var(--space-2);
-  bottom: var(--space-2);
-  left: 7px;
-  width: 2px;
-  background-color: var(--color-gold-dark);
-}
-
+/* ==========================================================================
+   1. One-Time Scroll Reveal (strictly decoupled from eventStatus)
+   ========================================================================== */
 .ml-timeline__item {
   position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--timeline-reveal-duration) var(--timeline-reveal-ease)
+      var(--reveal-delay, 0ms),
+    transform var(--timeline-reveal-duration) var(--timeline-reveal-ease)
+      var(--reveal-delay, 0ms);
 }
 
+.ml-timeline__item[data-revealed="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ml-timeline__item[data-phase-start="true"]:not(:first-child) {
+  margin-top: var(--space-4);
+}
+
+/* Timeline dot – default (Upcoming: unlit) */
 .ml-timeline__item::before {
   content: "";
   position: absolute;
-  top: var(--space-6);
-  left: calc(-1 * var(--space-6) + 2px);
+  inset-block-start: var(--space-6);
+  inset-inline-start: calc(-1 * var(--timeline-rail-offset));
   width: 12px;
   height: 12px;
+  border: 2px solid var(--color-border-dark);
+  box-shadow: 0 0 0 2px var(--color-ivory);
   border-radius: 50%;
-  background-color: var(--color-gold);
-  border: 2px solid var(--color-forest);
+  background-color: var(--color-surface-paper);
 }
 
+.ml-timeline__item[data-phase-start="true"][data-event-status="upcoming"]::before {
+  border-color: var(--color-gold-dark);
+}
+
+/* ==========================================================================
+   2. Real-Time Date Status (Upcoming / Ongoing / Past – independent of scroll)
+   ========================================================================== */
+
+/* Upcoming (default): cream-white surface, gold date, forest text, subtle border */
 .ml-timeline__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-6);
-  background-color: var(--color-white);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "date badge"
+    "title title";
+  align-items: start;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) clamp(0.75rem, 2vw, 1.25rem);
+  background-color: var(--color-surface-paper);
   border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
+  color: var(--color-forest);
 }
 
-.ml-timeline__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
+.ml-timeline__item[data-phase="finale"][data-event-status="upcoming"]
+  .ml-timeline__card {
+  background-color: var(--color-surface-sand);
+  border-color: var(--color-border-gold);
 }
 
 .ml-timeline__date {
-  font-size: var(--text-nav);
+  grid-area: date;
+  color: var(--color-text-accent-on-light);
+  font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.125rem);
   font-weight: var(--font-weight-bold);
-  color: var(--color-gold-dark);
-  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-ui);
 }
 
 .ml-timeline__badge {
-  font-size: 0.72rem;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-forest);
-  background-color: var(--color-ivory);
+  grid-area: badge;
+  justify-self: end;
+  padding: 1px var(--space-2);
   border: 1px solid var(--color-border-gold);
-  padding: 2px var(--space-2);
   border-radius: var(--radius-sm);
+  color: var(--color-forest);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
 }
 
 .ml-timeline__title {
+  grid-area: title;
   font-size: var(--text-body);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--leading-subheading);
-  color: var(--color-forest);
+  text-wrap: pretty;
+}
+
+/* Ongoing (today within [startDate, endDate] in Asia/Ho_Chi_Minh) */
+.ml-timeline__item[data-event-status="ongoing"]::before {
+  background-color: var(--color-gold);
+  border-color: var(--color-ivory);
+  box-shadow:
+    0 0 0 4px rgba(212, 175, 55, 0.28),
+    0 0 12px rgba(212, 175, 55, 0.55);
+}
+
+.ml-timeline__item[data-event-status="ongoing"] .ml-timeline__card {
+  background-color: var(--color-forest);
+  border-color: var(--color-gold);
+  color: var(--color-ivory);
+  box-shadow: 0 10px 26px rgba(11, 45, 35, 0.16);
+}
+
+.ml-timeline__item[data-event-status="ongoing"] .ml-timeline__date {
+  color: var(--color-gold);
+}
+
+.ml-timeline__item[data-event-status="ongoing"] .ml-timeline__title {
+  color: var(--color-ivory);
+}
+
+.ml-timeline__item[data-event-status="ongoing"] .ml-timeline__badge {
+  background-color: rgba(212, 175, 55, 0.14);
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+/* Past (today > endDate): slightly subdued opacity (0.72), fully readable, no "Completed" label */
+.ml-timeline__item[data-event-status="past"]::before {
+  background-color: var(--color-gold-dark);
+  border-color: var(--color-ivory);
+  box-shadow: 0 0 0 1px rgba(166, 124, 36, 0.4);
+}
+
+.ml-timeline__item[data-event-status="past"] .ml-timeline__card {
+  opacity: 0.72;
+  background-color: var(--color-ivory);
+  border-color: rgba(11, 45, 35, 0.12);
 }
 
 .ml-timeline__footer {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--space-8);
+  margin-top: var(--space-6);
+  padding-inline-start: var(--timeline-rail-offset);
 }
 
+@media (min-width: 700px) {
+  .ml-timeline__card {
+    grid-template-columns: minmax(9rem, 0.75fr) minmax(0, 2.3fr) auto;
+    grid-template-areas: "date title badge";
+    align-items: baseline;
+    column-gap: var(--space-4);
+  }
+}
+
+/* Tablet: two-column layout with tighter gap and sticky intro */
+@media (min-width: 768px) {
+  .ml-timeline__layout {
+    grid-template-columns: minmax(13rem, 0.85fr) minmax(0, 1.95fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .ml-timeline__intro {
+    position: sticky;
+    top: var(--timeline-sticky-top);
+  }
+}
+
+/* Desktop: generous two-column editorial layout */
 @media (min-width: 1024px) {
-  .ml-timeline {
-    padding-block: var(--section-space-desktop);
+  .ml-timeline__layout {
+    grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 2.65fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
   }
+}
 
-  .ml-timeline__notice {
-    margin-bottom: var(--space-12);
-  }
-
-  .ml-timeline__list {
-    padding-left: 0;
-    gap: var(--space-6);
-  }
-
-  .ml-timeline__list::before {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .ml-timeline__item {
-    width: 50%;
-  }
-
-  .ml-timeline__item:nth-child(odd) {
-    align-self: flex-start;
-    padding-right: var(--space-8);
-  }
-
-  .ml-timeline__item:nth-child(even) {
-    align-self: flex-end;
-    padding-left: var(--space-8);
-  }
-
-  .ml-timeline__item:nth-child(odd)::before {
-    left: auto;
-    right: -6px;
-  }
-
-  .ml-timeline__item:nth-child(even)::before {
-    left: -6px;
+@media (prefers-reduced-motion: reduce) {
+  .ml-timeline__item,
+  .ml-timeline__line {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

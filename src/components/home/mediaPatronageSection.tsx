@@ -44,18 +44,22 @@ export function MediaPatronageSection({
 
         <div className="ml-media-patronage__grid">
           {patrons.map((patron) => (
-            <article key={patron.id} className="ml-media-patronage__card">
+            <article
+              key={patron.id}
+              aria-label={patron.name}
+              className="ml-media-patronage__card"
+            >
               {patron.logo ? (
                 <Image
                   src={patron.logo}
                   alt={patron.logoAlt}
-                  width={320}
-                  height={110}
+                  width={340}
+                  height={96}
                   className="ml-media-patronage__logo"
                 />
-              ) : null}
-              <h3 className="ml-media-patronage__name">{patron.name}</h3>
-              <p className="ml-media-patronage__subtitle">{patron.subtitle}</p>
+              ) : (
+                <h3 className="ml-media-patronage__name">{patron.name}</h3>
+              )}
             </article>
           ))}
         </div>

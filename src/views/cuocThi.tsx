@@ -94,7 +94,7 @@ export function CuocThi() {
 
       <section
         aria-labelledby="academy-heading"
-        className="ml-page-section ml-page-section--white"
+        className="ml-page-section ml-page-section--paper"
       >
         <Container size="default">
           <SectionTitle

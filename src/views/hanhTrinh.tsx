@@ -32,7 +32,7 @@ export function HanhTrinh() {
 
       <section
         aria-labelledby="episodes-detail-heading"
-        className="ml-page-section ml-page-section--white"
+        className="ml-page-section ml-page-section--paper"
       >
         <Container size="default">
           <SectionTitle
@@ -104,7 +104,7 @@ export function HanhTrinh() {
         </Container>
       </section>
 
-      <div className="ml-page-section ml-page-section--white">
+      <div className="ml-page-section ml-page-section--paper">
         <Container size="default">
           <Gallery data={gallerySeed} />
         </Container>

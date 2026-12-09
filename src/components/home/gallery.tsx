@@ -4,12 +4,13 @@ import "@/src/css/home/gallery.css";
 
 interface GalleryProps {
   data: GalleryData;
+  tone?: "on-light" | "on-dark";
 }
 
 /**
  * Event, training, and competition media album placeholders organized by upcoming milestones.
  */
-export function Gallery({ data }: GalleryProps) {
+export function Gallery({ data, tone = "on-light" }: GalleryProps) {
   return (
     <section
       id="thu-vien-tu-lieu"
@@ -23,7 +24,7 @@ export function Gallery({ data }: GalleryProps) {
         description={data.description}
         align="left"
         headingAs="h2"
-        tone="on-light"
+        tone={tone}
       />
 
       <div className="ml-gallery__grid">

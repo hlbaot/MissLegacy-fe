@@ -4,12 +4,13 @@ import "@/src/css/home/newsSection.css";
 
 interface NewsSectionProps {
   data: NewsSectionData;
+  tone?: "on-light" | "on-dark";
 }
 
 /**
  * Editorial news block displaying official categories and verified articles or an honest empty state.
  */
-export function NewsSection({ data }: NewsSectionProps) {
+export function NewsSection({ data, tone = "on-light" }: NewsSectionProps) {
   return (
     <section
       id="tin-tuc"
@@ -23,7 +24,7 @@ export function NewsSection({ data }: NewsSectionProps) {
         description={data.description}
         align="left"
         headingAs="h2"
-        tone="on-light"
+        tone={tone}
       />
 
       <ul className="ml-news-section__categories" aria-label="Danh mục tin tức">

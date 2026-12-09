@@ -9,19 +9,21 @@ import "@/src/css/home/awards.css";
 
 interface AwardsProps {
   data: AwardsData;
+  layout?: "default" | "home";
 }
 
 /**
  * Official titles and awards showcase with distinct visual hierarchy for the Grand Ambassador, Runner-ups, and 8 Special Titles.
  */
-export function Awards({ data }: AwardsProps) {
+export function Awards({ data, layout = "default" }: AwardsProps) {
   const { grandAward, runnerUpAwards } = data;
+  const isHome = layout === "home";
 
   return (
     <section
       id="giai-thuong"
       aria-labelledby="awards-heading"
-      className="ml-awards"
+      className={isHome ? "ml-awards ml-awards--home" : "ml-awards"}
     >
       <Container size="default">
         <div className="ml-awards__header">
@@ -43,6 +45,7 @@ export function Awards({ data }: AwardsProps) {
               alt={grandAward.imageLabel ?? data.awardVisualLabel}
               width={1774}
               height={887}
+              sizes={isHome ? "(min-width: 1200px) 520px, (min-width: 768px) 44vw, 92vw" : "(min-width: 1024px) 42vw, 92vw"}
               className="ml-awards__grand-image"
             />
           </div>
@@ -84,12 +87,14 @@ export function Awards({ data }: AwardsProps) {
         <div className="ml-awards__runners">
           {runnerUpAwards.map((award) => (
             <article key={award.id} className="ml-awards__runner-card">
-              <h3 className="ml-awards__runner-title">{award.title}</h3>
-              {award.englishSubtitle ? (
-                <p className="ml-awards__value-label">
-                  ({award.englishSubtitle})
-                </p>
-              ) : null}
+              <div className="ml-awards__runner-heading">
+                <h3 className="ml-awards__runner-title">{award.title}</h3>
+                {award.englishSubtitle ? (
+                  <p className="ml-awards__value-label">
+                    ({award.englishSubtitle})
+                  </p>
+                ) : null}
+              </div>
 
               <div className="ml-awards__values">
                 <div className="ml-awards__value-row">
@@ -137,13 +142,15 @@ export function Awards({ data }: AwardsProps) {
               </ol>
             </div>
 
-            <div>
-              <ImagePlaceholder
-                aspectRatio="4/5"
-                label={data.awardVisualLabel}
-                tone="on-dark"
-              />
-            </div>
+            {!isHome && (
+              <div>
+                <ImagePlaceholder
+                  aspectRatio="4/5"
+                  label={data.awardVisualLabel}
+                  tone="on-dark"
+                />
+              </div>
+            )}
           </div>
         </div>
       </Container>

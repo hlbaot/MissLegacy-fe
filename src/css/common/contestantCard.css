@@ -1,7 +1,7 @@
 .ml-contestant-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--color-white);
+  background-color: var(--color-surface-paper);
   border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-md);
   overflow: hidden;

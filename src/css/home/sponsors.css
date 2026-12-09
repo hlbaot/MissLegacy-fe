@@ -1,5 +1,5 @@
 .ml-sponsors {
-  background-color: var(--color-white);
+  background-color: var(--color-ivory);
   color: var(--color-text-primary);
   padding-block: var(--section-space-mobile);
   border-top: 1px solid var(--color-border-dark);
@@ -10,9 +10,8 @@
 }
 
 .ml-sponsors__groups {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+  display: grid;
+  gap: clamp(1.25rem, 3.5vw, 3rem);
 }
 
 .ml-sponsors__group {
@@ -20,13 +19,13 @@
   flex-direction: column;
   gap: var(--space-4);
   padding: var(--space-6);
-  background-color: var(--color-ivory);
+  background-color: var(--color-surface-paper);
   border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
 }
 
 .ml-sponsors__group--primary {
-  border-color: var(--color-border-gold-strong);
+  border-block-start-color: var(--color-gold-dark);
 }
 
 .ml-sponsors__group-header {
@@ -42,7 +41,7 @@
 }
 
 .ml-sponsors__group-desc {
-  font-size: var(--text-caption);
+  font-size: var(--text-nav);
   color: var(--color-olive);
 }
 
@@ -57,9 +56,12 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border-gold);
-  border-radius: var(--radius-sm);
+  background-color: var(--color-ivory);
+  border-block-start: 1px solid var(--color-border-gold);
+}
+
+.ml-sponsor-card:only-child {
+  grid-column: 1 / -1;
 }
 
 .ml-sponsor-card__logo-frame {
@@ -68,7 +70,7 @@
   justify-content: center;
   min-height: 72px;
   padding: var(--space-3);
-  background-color: var(--color-ivory);
+  background-color: var(--color-surface-sand);
   border-radius: var(--radius-sm);
 }
 
@@ -79,9 +81,9 @@
 }
 
 .ml-sponsor-card__logo-text {
-  font-size: var(--text-h3);
+  font-size: var(--text-body);
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.14em;
+  text-align: center;
   color: var(--color-forest);
 }
 
@@ -120,11 +122,11 @@
 }
 
 .ml-sponsors__pending {
-  font-size: var(--text-caption);
+  font-size: var(--text-nav);
   line-height: var(--leading-ui);
   color: var(--color-olive);
   padding: var(--space-4);
-  background-color: var(--color-white);
+  background-color: var(--color-ivory);
   border: 1px dashed var(--color-border-gold);
   border-radius: var(--radius-sm);
 }
@@ -136,6 +138,11 @@
 }
 
 @media (min-width: 1024px) {
+  .ml-sponsors__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
   .ml-sponsors {
     padding-block: var(--section-space-desktop);
   }

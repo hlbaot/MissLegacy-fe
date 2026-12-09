@@ -1,4 +1,7 @@
+"use client";
+
 import { Button, Container, SectionTitle } from "@/src/components/common";
+import { useTimelineScroll } from "@/src/hooks/useTimelineScroll";
 import type { TimelineData } from "@/src/types/timeline.type";
 import "@/src/css/home/timeline.css";
 
@@ -7,56 +10,98 @@ interface TimelineProps {
 }
 
 /**
- * Tentative competition schedule rendered as an alternating desktop timeline and vertical mobile list.
+ * Tentative competition schedule with two strictly independent mechanisms:
+ * 1. One-time Scroll Reveal (`hasRevealed`) via IntersectionObserver.
+ * 2. Real-time date status (`eventStatus`) in Asia/Ho_Chi_Minh timezone.
  */
 export function Timeline({ data }: TimelineProps) {
+  const {
+    sectionRef,
+    listRef,
+    setItemRef,
+    revealedMap,
+    isRailRevealed,
+    eventStatuses,
+  } = useTimelineScroll(data.milestones);
+
   return (
     <section
+      ref={sectionRef}
       id="lich-trinh"
       aria-labelledby="timeline-heading"
       className="ml-timeline"
     >
-      <Container size="default">
-        <div className="ml-timeline__header">
+      <Container size="default" className="ml-timeline__layout">
+        <div className="ml-timeline__intro">
           <SectionTitle
             id="timeline-heading"
             eyebrow={data.eyebrow}
             heading={data.heading}
             description={data.description}
-            align="center"
             headingAs="h2"
             tone="on-light"
           />
+          <p className="ml-timeline__notice" role="note">
+            {data.tentativeNote}
+          </p>
         </div>
 
-        <p className="ml-timeline__notice" role="note">
-          {data.tentativeNote}
-        </p>
+        <div className="ml-timeline__schedule">
+          <div className="ml-timeline__track-wrap">
+            <div
+              className="ml-timeline__rail"
+              data-revealed={isRailRevealed}
+              aria-hidden="true"
+            >
+              <span className="ml-timeline__line" />
+            </div>
 
-        <ol className="ml-timeline__list">
-          {data.milestones.map((milestone) => (
-            <li key={milestone.id} className="ml-timeline__item">
-              <article className="ml-timeline__card">
-                <div className="ml-timeline__meta">
-                  <time className="ml-timeline__date">
-                    {milestone.dateLabel}
-                  </time>
-                  {milestone.isTentative ? (
-                    <span className="ml-timeline__badge">
-                      {data.tentativeBadge}
-                    </span>
-                  ) : null}
-                </div>
-                <h3 className="ml-timeline__title">{milestone.title}</h3>
-              </article>
-            </li>
-          ))}
-        </ol>
+            <ol ref={listRef} className="ml-timeline__list" role="list">
+              {data.milestones.map((milestone, index) => {
+                const hasRevealed = Boolean(revealedMap[milestone.id]);
+                const eventStatus = eventStatuses[index] ?? "upcoming";
 
-        <div className="ml-timeline__footer">
-          <Button variant="secondary" size="md" tone="on-light" href="/hanh-trinh">
-            Xem chi tiết Hành trình Miss Legacy
-          </Button>
+                return (
+                  <li
+                    key={milestone.id}
+                    ref={setItemRef(index)}
+                    className="ml-timeline__item"
+                    data-milestone-id={milestone.id}
+                    data-phase={milestone.phase}
+                    data-phase-start={
+                      data.milestones[index - 1]?.phase !== milestone.phase
+                    }
+                    data-revealed={hasRevealed}
+                    data-event-status={eventStatus}
+                    aria-current={eventStatus === "ongoing" ? "step" : undefined}
+                  >
+                    <article className="ml-timeline__card">
+                      <time className="ml-timeline__date">
+                        {milestone.dateLabel}
+                      </time>
+                      {milestone.isTentative ? (
+                        <span className="ml-timeline__badge">
+                          {data.tentativeBadge}
+                        </span>
+                      ) : null}
+                      <h3 className="ml-timeline__title">{milestone.title}</h3>
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          <div className="ml-timeline__footer">
+            <Button
+              variant="secondary"
+              size="md"
+              tone="on-light"
+              href="/hanh-trinh"
+            >
+              Xem chi tiết Hành trình Miss Legacy
+            </Button>
+          </div>
         </div>
       </Container>
     </section>

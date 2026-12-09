@@ -50,7 +50,7 @@ export function DoiTac() {
 
       <section
         aria-labelledby="qtm-profile-heading"
-        className="ml-page-section ml-page-section--white"
+        className="ml-page-section ml-page-section--paper"
       >
         <Container size="default">
           <div className="ml-editorial-split">

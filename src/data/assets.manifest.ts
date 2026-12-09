@@ -164,19 +164,19 @@ export const assetsManifest: AssetsManifest = {
     },
     anNinhMang: {
       id: "partner-anm",
-      src: null,
+      src: "/images/partners/an-ninh-mang.png",
       plannedPath: "/images/partners/an-ninh-mang.png",
       alt: "Logo Tạp chí điện tử An ninh Mạng Việt Nam",
       sourcePage: 32,
-      status: "pending_extraction",
+      status: "ready",
     },
     phuNuVietNam: {
       id: "partner-pnvn",
-      src: null,
+      src: "/images/partners/phu-nu-viet-nam.png",
       plannedPath: "/images/partners/phu-nu-viet-nam.png",
       alt: "Logo Báo Phụ nữ Việt Nam",
       sourcePage: 32,
-      status: "pending_extraction",
+      status: "ready",
     },
   },
 };

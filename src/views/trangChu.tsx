@@ -38,7 +38,7 @@ export function TrangChu() {
         ecosystem={homeSeed.ecosystem}
       />
       <Timeline data={timelineSeed} />
-      <Awards data={awardsSeed} />
+      <Awards data={awardsSeed} layout="home" />
       <FeaturedContestants
         data={contestantsSeed}
         votingStatus={votingSeed.status}
@@ -50,8 +50,8 @@ export function TrangChu() {
       <div className="ml-media-band">
         <Container size="default">
           <div className="ml-media-band__grid">
-            <NewsSection data={newsSeed} />
-            <Gallery data={gallerySeed} />
+            <NewsSection data={newsSeed} tone="on-dark" />
+            <Gallery data={gallerySeed} tone="on-dark" />
           </div>
         </Container>
       </div>

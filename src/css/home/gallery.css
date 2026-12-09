@@ -15,9 +15,19 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  background-color: var(--color-white);
+  background-color: var(--color-surface-paper);
   border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
+}
+
+.ml-gallery__card .ml-image-placeholder {
+  max-height: 9rem;
+  padding: var(--space-4);
+  background-color: var(--color-surface-sand);
+}
+
+.ml-gallery__card--featured .ml-image-placeholder {
+  max-height: 13rem;
 }
 
 .ml-gallery__meta {
