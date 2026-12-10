@@ -122,7 +122,7 @@
 .ml-mo-card__media {
   position: relative;
   width: 100%;
-  height: clamp(95px, 26vw, 320px);
+  height: clamp(85px, 23vw, 280px);
   flex-shrink: 0;
 }
 
@@ -230,7 +230,7 @@
 /* Desktop & Laptop: fit within 1 full screen */
 @media (min-width: 1024px) {
   .ml-mo__container {
-    width: min(84vw, 1380px);
+    width: min(76vw, 1180px);
   }
   .ml-mission-overview {
     min-height: var(--available-height);
@@ -240,7 +240,7 @@
   }
 
   .ml-mo-card__media {
-    height: clamp(170px, 34dvh, 340px);
+    height: clamp(150px, 30dvh, 290px);
   }
 }
 
@@ -255,7 +255,7 @@
   }
 
   .ml-mo-card__media {
-    height: clamp(155px, 31dvh, 290px);
+    height: clamp(135px, 27dvh, 250px);
   }
 }
 
@@ -278,7 +278,7 @@
   }
 
   .ml-mo-card__media {
-    height: clamp(135px, 28dvh, 230px);
+    height: clamp(120px, 24dvh, 200px);
   }
 
   .ml-mo-card__body {
@@ -307,7 +307,7 @@
   }
 
   .ml-mo-card__media {
-    height: clamp(115px, 24dvh, 180px);
+    height: clamp(100px, 21dvh, 160px);
   }
 
   .ml-mo-card__title {
