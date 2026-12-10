@@ -1,9 +1,14 @@
 .ml-timeline {
   --timeline-sticky-top: 104px;
   --timeline-rail-offset: clamp(1.25rem, 3vw, 2.25rem);
-  --timeline-reveal-duration: 500ms;
+  --timeline-dot-y: 1.625rem;
+  --timeline-reveal-duration: 640ms;
+  --timeline-gold: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold-light) 46%, var(--color-gold) 72%, var(--color-gold-dark));
   --timeline-reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
   scroll-margin-top: 84px;
   background: radial-gradient(
       ellipse at 10% 0%,
@@ -44,88 +49,97 @@
   min-width: 0;
 }
 
-/* Vertical Timeline rail: reveals once on scroll and stays visible */
+.ml-timeline__ornament {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  width: min(100%, 11rem);
+  margin-top: var(--space-4);
+  color: var(--color-gold-dark);
+}
+
+.ml-timeline__ornament::before,
+.ml-timeline__ornament::after {
+  content: "";
+  height: 1px;
+  background: var(--timeline-gold);
+}
+
 .ml-timeline__track-wrap {
   position: relative;
 }
 
 .ml-timeline__rail {
   position: absolute;
-  inset-block: var(--space-6);
-  inset-inline-start: 5px;
+  inset-block-start: var(--timeline-dot-y);
+  inset-inline-start: 6px;
   width: 2px;
+  height: var(--timeline-rail-span, calc(100% - 2 * var(--timeline-dot-y)));
+  translate: -50% 0;
+  overflow: hidden;
   pointer-events: none;
-  z-index: 0;
+  background-color: var(--color-border-gold);
+}
+
+.ml-timeline__line,
+.ml-timeline__rail-tip {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
 }
 
 .ml-timeline__line {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(166, 124, 36, 0.45);
-  border-radius: 1px;
-  transform-origin: top center;
-  transform: scaleY(0);
-  opacity: 0;
-  transition:
-    transform 650ms var(--timeline-reveal-ease),
-    opacity 450ms var(--timeline-reveal-ease);
+  background: linear-gradient(to bottom, var(--color-gold-dark), var(--color-gold), var(--color-gold-dark));
 }
 
-.ml-timeline__rail[data-revealed="true"] .ml-timeline__line {
-  transform: scaleY(1);
-  opacity: 1;
+.ml-timeline__rail-tip {
+  display: none;
 }
 
 .ml-timeline__list {
   position: relative;
-  z-index: 1;
   display: grid;
   gap: var(--space-2);
   list-style: none;
   margin: 0;
-  padding: 0 0 0 var(--timeline-rail-offset);
+  padding: 0;
+  padding-inline-start: var(--timeline-rail-offset);
 }
 
-/* ==========================================================================
-   1. One-Time Scroll Reveal (strictly decoupled from eventStatus)
-   ========================================================================== */
 .ml-timeline__item {
   position: relative;
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity var(--timeline-reveal-duration) var(--timeline-reveal-ease)
-      var(--reveal-delay, 0ms),
-    transform var(--timeline-reveal-duration) var(--timeline-reveal-ease)
-      var(--reveal-delay, 0ms);
-}
-
-.ml-timeline__item[data-revealed="true"] {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .ml-timeline__item[data-phase-start="true"]:not(:first-child) {
   margin-top: var(--space-4);
 }
 
-/* Timeline dot – default (Upcoming: unlit) */
-.ml-timeline__item::before {
-  content: "";
+.ml-timeline__dot,
+.ml-timeline__connector {
   position: absolute;
-  inset-block-start: var(--space-6);
-  inset-inline-start: calc(-1 * var(--timeline-rail-offset));
+  inset-block-start: var(--timeline-dot-y);
+  pointer-events: none;
+}
+
+.ml-timeline__dot {
+  z-index: 1;
+  inset-inline-start: calc(6px - var(--timeline-rail-offset));
   width: 12px;
   height: 12px;
-  border: 2px solid var(--color-border-dark);
+  translate: -50% -50%;
+  border: 2px solid var(--color-gold-dark);
   box-shadow: 0 0 0 2px var(--color-ivory);
   border-radius: 50%;
   background-color: var(--color-surface-paper);
 }
 
-.ml-timeline__item[data-phase-start="true"][data-event-status="upcoming"]::before {
-  border-color: var(--color-gold-dark);
+.ml-timeline__connector {
+  width: max(0px, calc(var(--timeline-rail-offset) - 6px));
+  height: 1px;
+  inset-inline-start: calc(6px - var(--timeline-rail-offset));
+  background: var(--timeline-gold);
+  transform-origin: left center;
 }
 
 /* ==========================================================================
@@ -134,6 +148,8 @@
 
 /* Upcoming (default): cream-white surface, gold date, forest text, subtle border */
 .ml-timeline__card {
+  position: relative;
+  overflow: clip;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
@@ -185,7 +201,7 @@
 }
 
 /* Ongoing (today within [startDate, endDate] in Asia/Ho_Chi_Minh) */
-.ml-timeline__item[data-event-status="ongoing"]::before {
+.ml-timeline__item[data-event-status="ongoing"] .ml-timeline__dot {
   background-color: var(--color-gold);
   border-color: var(--color-ivory);
   box-shadow:
@@ -195,9 +211,12 @@
 
 .ml-timeline__item[data-event-status="ongoing"] .ml-timeline__card {
   background-color: var(--color-forest);
-  border-color: var(--color-gold);
+  background-image: linear-gradient(var(--color-forest), var(--color-forest)), var(--timeline-gold);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-color: transparent;
   color: var(--color-ivory);
-  box-shadow: 0 10px 26px rgba(11, 45, 35, 0.16);
+  box-shadow: 0 6px 20px rgb(166 124 36 / 23%);
 }
 
 .ml-timeline__item[data-event-status="ongoing"] .ml-timeline__date {
@@ -215,7 +234,7 @@
 }
 
 /* Past (today > endDate): slightly subdued opacity (0.72), fully readable, no "Completed" label */
-.ml-timeline__item[data-event-status="past"]::before {
+.ml-timeline__item[data-event-status="past"] .ml-timeline__dot {
   background-color: var(--color-gold-dark);
   border-color: var(--color-ivory);
   box-shadow: 0 0 0 1px rgba(166, 124, 36, 0.4);
@@ -262,11 +281,286 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ml-timeline__item,
-  .ml-timeline__line {
-    opacity: 1;
-    transform: none;
-    transition: none;
+/* The finale accent is independent of the scheduled date. */
+.ml-timeline__item[data-phase="finale"][data-phase-start="true"] .ml-timeline__dot {
+  width: 17px;
+  height: 17px;
+  outline: 1px solid var(--color-gold-dark);
+  outline-offset: 2px;
+}
+
+.ml-timeline__item[data-phase="finale"][data-phase-start="true"]:not([data-event-status="ongoing"]) .ml-timeline__card {
+  border-color: var(--color-gold-dark);
+  box-shadow: inset 0 0 0 2px var(--color-surface-paper);
+}
+
+.ml-timeline__item[data-phase="finale"][data-phase-start="true"] .ml-timeline__title {
+  font-weight: var(--font-weight-bold);
+}
+
+.ml-timeline__cta {
+  position: relative;
+  overflow: clip;
+  background: var(--gradient-gold-text);
+}
+
+.ml-timeline__cta .ml-button__icon {
+  transition: transform 300ms var(--timeline-reveal-ease);
+}
+
+.ml-timeline__cta::after,
+.ml-timeline__item[data-event-status="ongoing"] .ml-timeline__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 242 187 / 28%) 50%, transparent 70%);
+  transform: translateX(-105%);
+}
+
+.ml-timeline__item[data-event-status="ongoing"] .ml-timeline__card::after {
+  height: 2px;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .ml-timeline {
+    --timeline-reveal-y: 9px;
   }
+}
+
+@media (min-width: 1200px) {
+  .ml-timeline {
+    --timeline-rail-offset: 1.75rem;
+  }
+
+  .ml-timeline::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 8% auto;
+    width: min(36rem, 43vw);
+    aspect-ratio: 1;
+    background: center right / contain no-repeat url("/images/hoa_sen.png");
+    opacity: 0.09;
+    transform: translateY(var(--timeline-parallax, 0px));
+    pointer-events: none;
+  }
+
+  .ml-timeline__list,
+  .ml-timeline__footer {
+    padding-inline-start: 0;
+  }
+
+  .ml-timeline__rail,
+  .ml-timeline__dot,
+  .ml-timeline__connector {
+    inset-inline-start: 50%;
+  }
+
+  .ml-timeline__item {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(var(--timeline-rail-offset) * 2);
+  }
+
+  .ml-timeline__item:nth-child(odd) {
+    --timeline-reveal-x: -30px;
+  }
+
+  .ml-timeline__item:nth-child(even) {
+    --timeline-reveal-x: 30px;
+  }
+
+  .ml-timeline__item:nth-child(even) .ml-timeline__card {
+    grid-column: 2;
+  }
+
+  .ml-timeline__item:nth-child(odd) .ml-timeline__connector {
+    inset-inline-start: auto;
+    inset-inline-end: 50%;
+    transform-origin: right center;
+  }
+
+  .ml-timeline__connector {
+    width: var(--timeline-rail-offset);
+  }
+
+  .ml-timeline__card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "date badge" "title title";
+  }
+
+  .ml-timeline__footer {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ml-timeline[data-motion="ready"] .ml-timeline__line {
+    transform: scaleY(var(--timeline-progress, 0));
+    transition: transform 720ms var(--timeline-reveal-ease);
+  }
+
+  .ml-timeline[data-motion="ready"] [data-drawing] .ml-timeline__rail-tip {
+    display: block;
+    transform: translateY(calc((var(--timeline-progress, 0) - 1) * 100%));
+    transition: transform 720ms var(--timeline-reveal-ease);
+  }
+
+  .ml-timeline__rail-tip::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3rem;
+    background: linear-gradient(transparent, var(--color-gold-light) 88%, transparent);
+  }
+
+  .ml-timeline[data-motion="ready"] .ml-timeline__intro:not([data-revealed]) :is(.ml-section-title__eyebrow, .ml-section-title__heading, .ml-section-title__description, .ml-timeline__notice, .ml-timeline__lotus),
+  .ml-timeline[data-motion="ready"] .ml-timeline__footer:not([data-revealed]) {
+    opacity: 0;
+  }
+
+  .ml-timeline__intro[data-revealed] :is(.ml-section-title__eyebrow, .ml-section-title__heading, .ml-section-title__description, .ml-timeline__notice),
+  .ml-timeline__footer[data-revealed] {
+    animation: ml-timeline-heading 550ms var(--timeline-reveal-ease) var(--timeline-stagger, 0ms) both;
+  }
+
+  .ml-timeline__intro .ml-section-title__heading { --timeline-stagger: 120ms; }
+  .ml-timeline__intro .ml-section-title__description { --timeline-stagger: 240ms; }
+  .ml-timeline__notice { --timeline-stagger: 600ms; }
+
+  .ml-timeline[data-motion="ready"] .ml-timeline__intro:not([data-revealed]) .ml-timeline__ornament::before,
+  .ml-timeline[data-motion="ready"] .ml-timeline__intro:not([data-revealed]) .ml-timeline__ornament::after {
+    transform: scaleX(0);
+  }
+
+  .ml-timeline__ornament::before { transform-origin: right center; }
+  .ml-timeline__ornament::after { transform-origin: left center; }
+
+  .ml-timeline__intro[data-revealed] .ml-timeline__ornament::before,
+  .ml-timeline__intro[data-revealed] .ml-timeline__ornament::after {
+    background-size: 180% 100%;
+    animation:
+      ml-timeline-draw 620ms var(--timeline-reveal-ease) 360ms both,
+      ml-timeline-metal 880ms ease-out 360ms both;
+  }
+
+  .ml-timeline__intro[data-revealed] .ml-timeline__lotus {
+    animation: ml-timeline-lotus 580ms var(--timeline-reveal-ease) 480ms both;
+  }
+
+  .ml-timeline[data-motion="ready"] .ml-timeline__item:not([data-revealed]) :is(.ml-timeline__dot, .ml-timeline__connector, .ml-timeline__card) {
+    opacity: 0;
+  }
+
+  .ml-timeline__item[data-revealed] .ml-timeline__dot {
+    animation: ml-timeline-dot 540ms var(--timeline-reveal-ease) var(--reveal-delay, 0ms) both;
+  }
+
+  .ml-timeline__item[data-revealed] .ml-timeline__connector {
+    animation: ml-timeline-draw 540ms var(--timeline-reveal-ease) calc(var(--reveal-delay, 0ms) + 70ms) both;
+  }
+
+  .ml-timeline__item[data-revealed] .ml-timeline__card {
+    animation: ml-timeline-card-reveal var(--timeline-reveal-duration) var(--timeline-reveal-ease) calc(var(--reveal-delay, 0ms) + 120ms) backwards;
+  }
+
+  .ml-timeline__item[data-phase="finale"][data-phase-start="true"] {
+    --timeline-reveal-scale: 0.98;
+  }
+
+  .ml-timeline__item[data-revealed][data-event-status="ongoing"] .ml-timeline__dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--color-gold);
+    animation: ml-timeline-pulse 3.6s ease-out infinite;
+  }
+
+  .ml-timeline__item[data-revealed][data-event-status="ongoing"] .ml-timeline__card::after {
+    animation: ml-timeline-shimmer 1.2s ease-out calc(var(--reveal-delay, 0ms) + 600ms) both;
+  }
+
+  .ml-timeline__footer[data-revealed] .ml-timeline__cta::after {
+    animation: ml-timeline-shimmer 1.15s ease-out 300ms both;
+  }
+
+  .ml-timeline__footer:focus-within {
+    opacity: 1 !important;
+    animation: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ml-timeline__card,
+  .ml-timeline__dot,
+  .ml-timeline__date,
+  .ml-timeline__connector {
+    transition: translate 300ms var(--timeline-reveal-ease), scale 300ms var(--timeline-reveal-ease), filter 300ms ease;
+  }
+
+  .ml-timeline__item:hover .ml-timeline__card { translate: 0 -3px; }
+  .ml-timeline__item:hover .ml-timeline__dot { scale: 1.16; }
+  .ml-timeline__item:hover .ml-timeline__date { filter: brightness(1.13); }
+  .ml-timeline__item:hover .ml-timeline__connector { filter: saturate(1.4) brightness(1.1); }
+
+  .ml-timeline__cta:is(:hover, :focus-visible) .ml-button__icon { transform: translateX(5px); }
+
+  .ml-timeline__footer .ml-timeline__cta:hover::after {
+    animation: ml-timeline-shimmer-hover 800ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-timeline::before { transform: none; }
+  .ml-timeline__cta .ml-button__icon { transition: none; }
+}
+
+@keyframes ml-timeline-heading {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ml-timeline-draw {
+  from { opacity: 0.35; transform: scaleX(0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ml-timeline-lotus {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ml-timeline-metal {
+  from { background-position: 100% 50%; }
+  to { background-position: 0 50%; }
+}
+
+@keyframes ml-timeline-dot {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ml-timeline-card-reveal {
+  from {
+    opacity: 0;
+    transform: translate(var(--timeline-reveal-x, 0px), var(--timeline-reveal-y, 12px)) scale(var(--timeline-reveal-scale, 1));
+  }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ml-timeline-pulse {
+  0% { opacity: 0.55; transform: scale(0.85); }
+  75%, 100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes ml-timeline-shimmer {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(105%); }
+}
+
+@keyframes ml-timeline-shimmer-hover {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(105%); }
 }

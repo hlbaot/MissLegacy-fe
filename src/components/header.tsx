@@ -275,7 +275,7 @@ export function Header({ config }: HeaderProps) {
             </nav>
 
             <div className="ml-header__actions">
-              {renderActionButton(config.loginAction, "tertiary", "sm")}
+              {renderActionButton(config.loginAction, "primary", "sm")}
               {renderActionButton(config.primaryCta, "primary", "sm")}
             </div>
 
@@ -441,7 +441,7 @@ export function Header({ config }: HeaderProps) {
         </nav>
 
         <div className="ml-mobile-drawer__actions">
-          {renderActionButton(config.loginAction, "tertiary", "md", true)}
+          {renderActionButton(config.loginAction, "primary", "md", true)}
           {renderActionButton(config.primaryCta, "primary", "md", true)}
         </div>
       </div>

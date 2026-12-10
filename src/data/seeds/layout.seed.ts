@@ -4,9 +4,12 @@ import type { LayoutSeedData } from "@/src/types/layout.type";
 export const layoutSeed: LayoutSeedData = {
   announcement: {
     enabled: true,
+    prefix: "THÔNG BÁO CHÍNH THỨC TỪ BAN TỔ CHỨC:",
     message:
-      "Đại sứ Tinh hoa Sắc Việt – Miss Legacy | Thông tin chính thức mùa giải đang được Ban Tổ Chức cập nhật.",
-    provenance: "placeholder",
+      "Miss Legacy 2027 – Hành trình tìm kiếm Đại sứ Tinh hoa Sắc Việt chính thức khởi động!",
+    ctaLabel: "Xem chi tiết",
+    ctaHref: "/cuoc-thi",
+    provenance: "verified",
   },
   header: {
     logo: {
@@ -85,7 +88,7 @@ export const layoutSeed: LayoutSeedData = {
       id: "register",
       label: "Cổng thông tin sắp mở",
       href: null,
-      enabled: true,
+      enabled: false,
       isAvailable: false,
       statusNote: "Chờ xác nhận từ Ban Tổ Chức",
     },

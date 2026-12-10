@@ -1,15 +1,66 @@
 .ml-announcement {
-  background-color: var(--color-tropical);
+  background-color: var(--color-olive);
   color: var(--color-white);
   border-bottom: 1px solid var(--color-border-gold);
   padding-block: var(--space-2);
 }
 
-.ml-announcement__text {
-  text-align: center;
+.ml-announcement__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
   font-size: var(--text-caption);
-  font-weight: var(--font-weight-regular);
   line-height: var(--leading-ui);
   letter-spacing: 0.02em;
+}
+
+.ml-announcement__text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  color: var(--color-ivory);
+}
+
+.ml-announcement__icon {
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.ml-announcement__prefix {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  letter-spacing: 0.03em;
+}
+
+.ml-announcement__sep {
+  width: 1px;
+  height: 14px;
+  background-color: rgba(255, 255, 255, 0.35);
+  display: none;
+}
+
+.ml-announcement__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.ml-announcement__cta:hover {
   color: var(--color-gold-light);
+}
+
+@media (min-width: 768px) {
+  .ml-announcement__sep {
+    display: inline-block;
+  }
 }

@@ -8,10 +8,10 @@ export const timelineSeed: TimelineData = {
   eyebrow: "Lộ trình chương trình",
   heading: "Timeline dự kiến",
   description:
-    "Các mốc thời gian dự kiến của Đại sứ Tinh hoa Sắc Việt – Miss Legacy theo tài liệu Proposal (Trang 14).",
+    "Các mốc thời gian dự kiến của hành trình Đại sứ Tinh hoa Sắc Việt – Miss Legacy.",
   tentativeBadge: "Dự kiến",
   tentativeNote:
-    "Toàn bộ mốc thời gian dưới đây là Timeline dự kiến theo tài liệu Proposal và sẽ được Ban Tổ Chức thông báo chính thức theo từng giai đoạn.",
+    "Các mốc thời gian dưới đây mang tính chất dự kiến và sẽ được Ban Tổ Chức cập nhật, thông báo chính thức theo từng giai đoạn.",
   milestones: [
     {
       id: "tl-01",

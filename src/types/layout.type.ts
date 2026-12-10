@@ -2,7 +2,10 @@ export type ContentProvenance = "verified" | "planned" | "placeholder";
 
 export interface AnnouncementConfig {
   enabled: boolean;
+  prefix?: string;
   message: string;
+  ctaLabel?: string;
+  ctaHref?: string;
   provenance: ContentProvenance;
 }
 

@@ -4,11 +4,14 @@ import { AboutIntroSection } from "@/src/components/about/aboutIntroSection";
 import { Container, SectionTitle } from "@/src/components/common";
 import { CallToAction } from "@/src/components/home/callToAction";
 import { StrategicPillars } from "@/src/components/gioi-thieu/strategicPillars";
+import { Awards } from "@/src/components/home/awards";
 import { Ecosystem } from "@/src/components/home/ecosystem";
+import { Introduction } from "@/src/components/home/introduction";
 import { DirectorSection } from "@/src/components/people/directorSection";
 import { PeopleGroupSection } from "@/src/components/people/peopleGroupSection";
 import { aboutSeed } from "@/src/data/seeds/about.seed";
 import { advisorsSeed } from "@/src/data/seeds/advisors.seed";
+import { awardsSeed } from "@/src/data/seeds/awards.seed";
 import { ctaSeed } from "@/src/data/seeds/cta.seed";
 import { directorsSeed } from "@/src/data/seeds/directors.seed";
 import { ecosystemSeed } from "@/src/data/seeds/ecosystem.seed";
@@ -38,8 +41,10 @@ export function GioiThieu() {
         imageSrc="/images/image.png"
         imageAlt="Cảnh quan sông nước Ninh Bình – Slide 06 PDF"
       />
+      <Introduction data={homeSeed.introduction} />
       <StrategicPillars pillars={homeSeed.mission.pillars} />
       <Ecosystem data={homeSeed.ecosystem} />
+      <Awards data={awardsSeed} layout="home" />
 
       <section
         id="legacy-women-awards"

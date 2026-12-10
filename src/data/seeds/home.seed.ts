@@ -1,5 +1,6 @@
 import { assetsManifest } from "@/src/data/assets.manifest";
 import type { HomeSeedData } from "@/src/types/home.type";
+import type { ProgramTrailerConfig } from "@/src/types/trailer";
 
 // Excerpts from the proposal's program positioning (p. 2) and objectives (pp. 3–4).
 const missLegacyPurpose = "tìm kiếm đại sứ trẻ lan tỏa di sản ra thế giới";
@@ -44,8 +45,8 @@ export const homeSeed: HomeSeedData = {
   introduction: {
     eyebrow: "Bối cảnh & định vị chương trình",
     heading: "Từ “thực thể bảo tàng” thành “nguồn lực kinh tế sáng tạo”",
-    lead: 'Trong bối cảnh toàn cầu hóa và chuyển đổi số, định vị thương hiệu địa phương từ di sản văn hóa là chiến lược phát triển bền vững hàng đầu. Nhằm biến kho tàng di sản vô giá của Ninh Bình và tiểu vùng liên kết (Ninh Bình - Nam Định - Hà Nam) từ "thực thể bảo tàng" thành "nguồn lực kinh tế sáng tạo", một chương trình tích hợp cấp quốc gia chính thức được hình thành.',
-    body: `Chương trình gồm hai hợp phần chính: Vinh danh Phụ nữ Kiến tạo Di sản - Legacy Women Awards (${legacyWomenAwardsPurpose}) và hành trình Đại sứ Tinh hoa Sắc Việt - Miss Legacy (${missLegacyPurpose}). Vượt khỏi khuôn khổ một cuộc thi nhan sắc thông thường, đây là hệ sinh thái Văn hóa - Truyền thông - Thương mại thực chiến, góp phần thúc đẩy ngành công nghiệp văn hóa và kinh tế số Việt Nam.`,
+    lead: 'Chương trình tích hợp cấp quốc gia định vị thương hiệu địa phương từ di sản văn hóa, chuyển hóa kho tàng di sản Ninh Bình và tiểu vùng liên kết (Ninh Bình - Nam Định - Hà Nam) từ "thực thể bảo tàng" thành "nguồn lực kinh tế sáng tạo".',
+    body: `Gồm hai hợp phần chính: Legacy Women Awards (${legacyWomenAwardsPurpose}) và Miss Legacy (${missLegacyPurpose}) — hình thành hệ sinh thái Văn hóa - Truyền thông - Thương mại thực chiến thúc đẩy công nghiệp văn hóa và kinh tế số Việt Nam.`,
     highlights: [
       "Thời gian tổ chức: 3 tháng",
       "Địa điểm: Tỉnh Ninh Bình (kết hợp các chuỗi hoạt động tại Nam Định và Hà Nam)",
@@ -162,4 +163,18 @@ export const homeSeed: HomeSeedData = {
       },
     ],
   },
+};
+
+/**
+ * Program Trailer section config.
+ * Add video file to public/videos/ and update videoSrc/posterSrc here when ready.
+ */
+export const programTrailerSeed: ProgramTrailerConfig = {
+  eyebrow: "MISS LEGACY 2027",
+  title: "Trailer chương trình",
+  videoSrc: null,
+  posterSrc: null,
+  autoPlay: true,
+  muted: true,
+  loop: false,
 };

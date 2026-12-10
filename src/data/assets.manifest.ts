@@ -42,11 +42,11 @@ export const assetsManifest: AssetsManifest = {
   editorial: {
     heroKeyVisual: {
       id: "editorial-hero",
-      src: "/images/bg_home.png",
-      plannedPath: "/images/bg_home.png",
-      alt: "Thủy Đình Tràng An – Đại Sứ Tinh Hoa Sắc Việt Miss Legacy",
+      src: "/hero.png",
+      plannedPath: "/hero.png",
+      alt: "Người phụ nữ mặc áo dài bên cảnh núi, hồ sen và cổng chùa",
       sourcePage: 1,
-      aspectRatio: "16/9",
+      aspectRatio: "2/1",
       status: "ready",
     },
     mediaPatronageBg: {
@@ -156,11 +156,11 @@ export const assetsManifest: AssetsManifest = {
   partners: {
     qtm: {
       id: "partner-qtm",
-      src: null,
+      src: "/images/partners/qtm.png",
       plannedPath: "/images/partners/qtm.png",
       alt: "Logo Công ty Cổ phần Công nghệ Truyền thông QTM",
       sourcePage: 19,
-      status: "pending_extraction",
+      status: "ready",
     },
     anNinhMang: {
       id: "partner-anm",

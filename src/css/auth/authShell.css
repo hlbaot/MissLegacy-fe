@@ -39,9 +39,9 @@
       rgba(8, 32, 24, 0.34) 44%,
       rgba(8, 32, 24, 0.92) 100%
     ),
-    url("/images/bg_home.png");
+    url("/images/ninh_binh.png");
   background-size: cover;
-  background-position: 70% center;
+  background-position: center center;
   background-repeat: no-repeat;
   color: var(--color-white);
 }

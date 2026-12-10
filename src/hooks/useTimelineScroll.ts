@@ -1,11 +1,9 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
-  useState,
   useSyncExternalStore,
 } from "react";
 import type {
@@ -60,9 +58,6 @@ function computeEventStatuses(
 interface UseTimelineScrollResult {
   sectionRef: React.RefObject<HTMLElement | null>;
   listRef: React.RefObject<HTMLOListElement | null>;
-  setItemRef: (index: number) => (node: HTMLLIElement | null) => void;
-  revealedMap: Record<string, boolean>;
-  isRailRevealed: boolean;
   eventStatuses: TimelineEventStatus[];
 }
 
@@ -77,11 +72,6 @@ export function useTimelineScroll(
 ): UseTimelineScrollResult {
   const sectionRef = useRef<HTMLElement | null>(null);
   const listRef = useRef<HTMLOListElement | null>(null);
-  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
-
-  const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
-  const [isRailRevealed, setIsRailRevealed] = useState(false);
-
   const todayInHoChiMinh = useSyncExternalStore(
     emptySubscribe,
     getTodayInHoChiMinh,
@@ -91,13 +81,6 @@ export function useTimelineScroll(
   const eventStatuses = useMemo(
     () => computeEventStatuses(milestones, todayInHoChiMinh),
     [milestones, todayInHoChiMinh]
-  );
-
-  const setItemRef = useCallback(
-    (index: number) => (node: HTMLLIElement | null) => {
-      itemRefs.current[index] = node;
-    },
-    []
   );
 
   // Sync sticky left column top offset with actual Header height
@@ -135,119 +118,118 @@ export function useTimelineScroll(
     };
   }, []);
 
-  // One-time Scroll Reveal via IntersectionObserver
   useEffect(() => {
-    if (milestones.length === 0) {
+    const section = sectionRef.current;
+    const list = listRef.current;
+    if (!section || !list || typeof IntersectionObserver === "undefined") {
       return;
     }
 
-    const revealAllFallback = () => {
-      const all: Record<string, boolean> = {};
-      for (const milestone of milestones) {
-        all[milestone.id] = true;
+    const items = Array.from(list.querySelectorAll<HTMLLIElement>(".ml-timeline__item"));
+    const itemIndexes = new Map<Element, number>(items.map((item, index) => [item, index]));
+    const dots = items.map((item) => item.querySelector<HTMLElement>(".ml-timeline__dot"));
+    const intro = section.querySelector(".ml-timeline__intro");
+    const footer = section.querySelector(".ml-timeline__footer");
+    const parallaxQuery = window.matchMedia("(min-width: 1200px) and (prefers-reduced-motion: no-preference)");
+
+    let furthest = items.reduce(
+      (index, item, position) => item.dataset.revealed === "true" ? position : index,
+      -1
+    );
+    let sectionInView = false;
+    let frame: number | null = null;
+
+    function updateRail() {
+      const firstDot = dots[0];
+      const lastDot = dots.at(-1);
+      if (!firstDot || !lastDot || !list) return;
+
+      const listTop = list.getBoundingClientRect().top;
+      const center = (dot: HTMLElement) => {
+        const rect = dot.getBoundingClientRect();
+        return rect.top - listTop + rect.height / 2;
+      };
+
+      const start = center(firstDot);
+      const span = Math.max(1, center(lastDot) - start);
+      const reached = dots[furthest];
+      const progress = reached ? Math.min(1, Math.max(0, (center(reached) - start) / span)) : 0;
+
+      list.parentElement?.style.setProperty("--timeline-rail-span", `${span}px`);
+      list.parentElement?.style.setProperty("--timeline-progress", String(progress));
+      list.parentElement?.toggleAttribute("data-drawing", progress > 0);
+    }
+
+    function updateParallax() {
+      frame = null;
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const fraction = Math.min(1, Math.max(0, (innerHeight - rect.top) / (innerHeight + rect.height)));
+      section.style.setProperty("--timeline-parallax", `${28 * fraction - 14}px`);
+    }
+
+    function scheduleParallax() {
+      if (frame === null && sectionInView && parallaxQuery.matches) {
+        frame = window.requestAnimationFrame(updateParallax);
       }
-      setRevealedMap(all);
-      setIsRailRevealed(true);
-    };
-
-    if (typeof IntersectionObserver === "undefined") {
-      revealAllFallback();
-      return;
     }
 
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      revealAllFallback();
-      return;
-    }
-
-    const itemObserver = new IntersectionObserver(
-      (entries, observer) => {
-        const newlyRevealedIds: string[] = [];
-        let batchOrder = 0;
-
-        for (const entry of entries) {
-          if (!entry.isIntersecting) {
-            continue;
+    const observer = new IntersectionObserver((entries) => {
+      const entering: number[] = [];
+      for (const entry of entries) {
+        if (entry.target === section) {
+          sectionInView = entry.isIntersecting;
+        } else if (entry.isIntersecting) {
+          const target = entry.target as HTMLElement;
+          const index = itemIndexes.get(target);
+          if (index === undefined) {
+            target.dataset.revealed = "true";
+          } else {
+            entering.push(index);
           }
-
-          const target = entry.target as HTMLLIElement;
-          const id = target.dataset.milestoneId;
-          if (id) {
-            const delayMs = Math.min(
-              batchOrder * STAGGER_STEP_MS,
-              STAGGER_MAX_MS
-            );
-            target.style.setProperty("--reveal-delay", `${delayMs}ms`);
-            newlyRevealedIds.push(id);
-            batchOrder += 1;
-          }
-
-          // Stop observing once revealed so animation runs strictly once
           observer.unobserve(target);
         }
-
-        if (newlyRevealedIds.length > 0) {
-          setIsRailRevealed(true);
-          setRevealedMap((prev) => {
-            let changed = false;
-            const next = { ...prev };
-            for (const id of newlyRevealedIds) {
-              if (!next[id]) {
-                next[id] = true;
-                changed = true;
-              }
-            }
-            return changed ? next : prev;
-          });
-        }
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px",
       }
-    );
 
-    for (let i = 0; i < milestones.length; i += 1) {
-      const node = itemRefs.current[i];
-      if (node) {
-        itemObserver.observe(node);
+      if (entering.length > 0) {
+        entering.sort((a, b) => a - b).forEach((index, order) => {
+          const item = items[index];
+          item.style.setProperty("--reveal-delay", `${Math.min(order * STAGGER_STEP_MS, STAGGER_MAX_MS)}ms`);
+          item.dataset.revealed = "true";
+          furthest = Math.max(furthest, index);
+        });
+        updateRail();
+      }
+
+      scheduleParallax();
+    }, { threshold: 0.08, rootMargin: "-64px 0px 0px 0px" });
+
+    section.dataset.motion = "ready";
+    updateRail();
+    observer.observe(section);
+    for (const target of [intro, ...items, footer]) {
+      if (target instanceof HTMLElement && target.dataset.revealed !== "true") {
+        observer.observe(target);
       }
     }
 
-    let railObserver: IntersectionObserver | null = null;
-    if (listRef.current) {
-      railObserver = new IntersectionObserver(
-        (entries, observer) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              setIsRailRevealed(true);
-              observer.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.05 }
-      );
-      railObserver.observe(listRef.current);
-    }
+    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(updateRail);
+    resizeObserver?.observe(list);
+    items.forEach((item) => resizeObserver?.observe(item));
+    window.addEventListener("resize", updateRail, { passive: true });
+    window.addEventListener("scroll", scheduleParallax, { passive: true });
+    parallaxQuery.addEventListener("change", scheduleParallax);
 
     return () => {
-      itemObserver.disconnect();
-      if (railObserver) {
-        railObserver.disconnect();
-      }
+      observer.disconnect();
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", updateRail);
+      window.removeEventListener("scroll", scheduleParallax);
+      parallaxQuery.removeEventListener("change", scheduleParallax);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      delete section.dataset.motion;
     };
   }, [milestones]);
 
-  return {
-    sectionRef,
-    listRef,
-    setItemRef,
-    revealedMap,
-    isRailRevealed,
-    eventStatuses,
-  };
+  return { sectionRef, listRef, eventStatuses };
 }

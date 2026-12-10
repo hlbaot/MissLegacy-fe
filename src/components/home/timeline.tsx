@@ -19,9 +19,6 @@ export function Timeline({ data, showJourneyCta = true }: TimelineProps) {
   const {
     sectionRef,
     listRef,
-    setItemRef,
-    revealedMap,
-    isRailRevealed,
     eventStatuses,
   } = useTimelineScroll(data.milestones);
 
@@ -42,6 +39,11 @@ export function Timeline({ data, showJourneyCta = true }: TimelineProps) {
             headingAs="h2"
             tone="on-light"
           />
+          <div className="ml-timeline__ornament" aria-hidden="true">
+            <svg className="ml-timeline__lotus" width="24" height="16" viewBox="0 0 24 16" fill="currentColor">
+              <path d="M12 1C13.8 4.4 14.5 7.4 12 11C9.5 7.4 10.2 4.4 12 1ZM12 11C15 8.5 18 7.5 21 8.5C18.5 11.2 15.5 12.2 12 11ZM12 11C9 8.5 6 7.5 3 8.5C5.5 11.2 8.5 12.2 12 11Z" />
+            </svg>
+          </div>
           <p className="ml-timeline__notice" role="note">
             {data.tentativeNote}
           </p>
@@ -49,33 +51,28 @@ export function Timeline({ data, showJourneyCta = true }: TimelineProps) {
 
         <div className="ml-timeline__schedule">
           <div className="ml-timeline__track-wrap">
-            <div
-              className="ml-timeline__rail"
-              data-revealed={isRailRevealed}
-              aria-hidden="true"
-            >
+            <div className="ml-timeline__rail" aria-hidden="true">
               <span className="ml-timeline__line" />
+              <span className="ml-timeline__rail-tip" />
             </div>
 
             <ol ref={listRef} className="ml-timeline__list" role="list">
               {data.milestones.map((milestone, index) => {
-                const hasRevealed = Boolean(revealedMap[milestone.id]);
                 const eventStatus = eventStatuses[index] ?? "upcoming";
 
                 return (
                   <li
                     key={milestone.id}
-                    ref={setItemRef(index)}
                     className="ml-timeline__item"
-                    data-milestone-id={milestone.id}
                     data-phase={milestone.phase}
                     data-phase-start={
                       data.milestones[index - 1]?.phase !== milestone.phase
                     }
-                    data-revealed={hasRevealed}
                     data-event-status={eventStatus}
                     aria-current={eventStatus === "ongoing" ? "step" : undefined}
                   >
+                    <span className="ml-timeline__dot" aria-hidden="true" />
+                    <span className="ml-timeline__connector" aria-hidden="true" />
                     <article className="ml-timeline__card">
                       <time className="ml-timeline__date">
                         {milestone.dateLabel}
@@ -96,10 +93,11 @@ export function Timeline({ data, showJourneyCta = true }: TimelineProps) {
           {showJourneyCta ? (
             <div className="ml-timeline__footer">
               <Button
-                variant="secondary"
                 size="md"
                 tone="on-light"
                 href="/hanh-trinh"
+                className="ml-timeline__cta"
+                rightIcon={<span aria-hidden="true">→</span>}
               >
                 Xem chi tiết Hành trình Miss Legacy
               </Button>
